@@ -1,0 +1,6 @@
+account_id      = "123456789012"
+domain_name     = "example.com"
+subdomain       = "portfolio"
+github_repo     = "owner/repo"
+github_owner_id = "111"
+github_repo_id  = "222"

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andrew Nguyen · DevOps Engineer</title>
+<meta name="description" content="Andrew Nguyen (Nguyễn Đức Nghĩa), Junior DevOps Engineer in Ho Chi Minh City. Kubernetes, GitOps, Terraform, Ansible, AWS.">
+<meta property="og:title" content="Andrew Nguyen · DevOps Engineer">
+<meta property="og:description" content="Kubernetes, GitOps, Terraform, Ansible, AWS. Projects, skills and career path.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A6CC9'/><text x='6' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white'>~/</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: light-first console look on a faint grid; one mono face, one blue accent, sections opened by shell prompts */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EEF2F6; --line:#DCE2E9; --grid:rgba(30,60,100,.06);
+  --ink:#0F1722; --muted:#5A6878; --accent:#0A6CC9; --accent-dim:rgba(10,108,201,.09); --ok:#14945A; --warn:#A86F00; --key:#8A3FB8; --ph:#D97706;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0E14; --surface:#0F151D; --surface-2:#141C26; --line:#1E2833; --grid:rgba(120,150,180,.06);
+  --ink:#D9E2EC; --muted:#7E8C9B; --accent:#4FB8FF; --accent-dim:rgba(79,184,255,.12); --ok:#3FD98A; --warn:#F2C14E; --key:#C792EA; --ph:#F5A524; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0E14; --surface:#0F151D; --surface-2:#141C26; --line:#1E2833; --grid:rgba(120,150,180,.06);
+  --ink:#D9E2EC; --muted:#7E8C9B; --accent:#4FB8FF; --accent-dim:rgba(79,184,255,.12); --ok:#3FD98A; --warn:#F2C14E; --key:#C792EA; --ph:#F5A524; color-scheme:dark}
+.ph{text-decoration:underline dotted var(--ph);text-decoration-thickness:2px;text-underline-offset:4px}
+.proto{font-size:12.5px;color:var(--muted);text-align:center;padding-block:6px;border-bottom:1px solid var(--line);background:var(--surface)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.7;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.acc{color:var(--accent)} .mut{color:var(--muted)} .ok{color:var(--ok)} .warn{color:var(--warn)} .key{color:var(--key)}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.logo{text-decoration:none;font-weight:700;white-space:nowrap}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;color:var(--muted);padding:6px 10px;font-size:13.5px;border-radius:4px}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a.on{color:var(--accent)}
+.nav a.on::before{content:"./"}
+.btn{font:700 13.5px var(--mono);text-decoration:none;padding:9px 16px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.primary:hover{background:transparent;color:var(--accent)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 48px}
+.cmd{color:var(--muted);font-size:13.5px;margin:0}
+.cmd .p{color:var(--ok)}
+h1,h2,h3{margin:0;font-family:var(--mono);text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:14px}
+h1 .cur{display:inline-block;width:.5em;height:.9em;background:var(--accent);vertical-align:-.08em;margin-left:.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.role{font-size:clamp(16px,2vw,20px);margin:10px 0 0;color:var(--accent);font-weight:500}
+.lede{color:var(--muted);max-width:58ch;margin:18px 0 0}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:13px;color:var(--muted)}
+.status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+.term{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:12px;color:var(--muted)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term-bar span{margin-left:8px}
+.term pre{margin:0;padding:16px 18px;font:13px/1.8 var(--mono);overflow-x:auto}
+
+/* Metrics strip */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.metric{padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.metric .v{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.metric .d{font-size:12.5px;color:var(--muted)}
+.spark{height:22px;width:100%;margin-top:4px}
+.spark path{fill:none;stroke:var(--accent);stroke-width:1.5}
+.spark .area{fill:var(--accent-dim);stroke:none}
+
+/* Sections */
+section{scroll-margin-top:72px;padding-block:72px 0}
+.sh{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.sh .cmd{font-size:13px}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.sh p{margin:0;color:var(--muted);max-width:62ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+.panel-h{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:8px 8px 0 0}
+.panel-b{padding:18px 20px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.about .panel-b p{margin:0 0 14px;max-width:62ch}
+.about .panel-b p:last-child{margin:0}
+.yaml{margin:0;padding:18px 20px;font:13.5px/1.9 var(--mono);overflow-x:auto}
+
+/* Projects */
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:20px;border:1px solid var(--line);border-radius:6px;width:fit-content;max-width:100%;overflow:hidden;background:var(--surface)}
+.tab{font:500 13px var(--mono);color:var(--muted);background:transparent;border:0;padding:8px 14px;cursor:pointer}
+.tab+.tab{border-left:1px solid var(--line)}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--bg);background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .panel-h{border-radius:8px 8px 0 0}
+.card .body{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .tags{margin-top:auto;padding-top:6px}
+.tag{font-size:12px;color:var(--ink);border:1px solid var(--line);padding:1px 8px;border-radius:4px;background:var(--surface-2)}
+.card .go{font-size:12.5px;color:var(--accent)}
+.st{display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);font-family:var(--mono)}
+dialog::backdrop{background:rgba(4,8,12,.7)}
+.dlg-h{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:12px;color:var(--muted);position:sticky;top:0}
+.dlg-h i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dlg-h span{margin-left:8px;flex:1}
+.x{font:500 12px var(--mono);background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:3px 8px;cursor:pointer}
+.x:hover{color:var(--ink);border-color:var(--accent)}
+.dlg-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px}
+.dlg-b h2{font-size:24px}
+.dlg-b dl{margin:0;display:flex;flex-direction:column;gap:14px}
+.dlg-b dt{font-size:12px;color:var(--key)}
+.dlg-b dt::after{content:":"}
+.dlg-b dd{margin:2px 0 0 16px;color:var(--ink)}
+.flow{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre;color:var(--accent)}
+
+/* Skills */
+.skills{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.sk{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:14px 20px;align-items:baseline}
+.sk+.sk{border-top:1px solid var(--line)}
+.sk h3{font-size:13.5px;font-weight:700;color:var(--key)}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.sk li::before{margin-right:7px;font-size:11px}
+.sk li.prod::before{content:"●";color:var(--ok)}
+.sk li.lab{color:var(--muted)}
+.sk li.lab::before{content:"○";color:var(--muted)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+
+/* Education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edu .panel-b{display:flex;flex-direction:column;gap:6px}
+.edu h3{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.edu p{margin:0;color:var(--muted);font-size:13.5px}
+.edu .item+.item{border-top:1px dashed var(--line);margin-top:12px;padding-top:14px}
+.edu .item{display:flex;flex-direction:column;gap:4px}
+.meta{font-size:12px;color:var(--muted)}
+.cert-main{border-left:2px solid var(--accent);padding-left:14px}
+
+/* Career: git log */
+.log{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.commit{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 14px;padding:18px 20px;position:relative}
+.commit+.commit{border-top:1px solid var(--line)}
+.graph{position:relative;display:flex;justify-content:center}
+.graph::before{content:"";position:absolute;top:-18px;bottom:-18px;width:2px;background:var(--line)}
+.commit:first-child .graph::before{top:10px}
+.commit:last-child .graph::before{bottom:auto;height:28px}
+.graph i{position:relative;z-index:1;width:12px;height:12px;margin-top:5px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.commit.head .graph i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+.commit.plan .graph i{border-style:dashed;border-color:var(--accent)}
+.cl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:13px}
+.hash{color:var(--warn)}
+.ref{font-size:12px;color:var(--ok)}
+.ref.plan{color:var(--accent)}
+.commit h3{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.commit p,.commit ul{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.commit ul{padding-left:18px}
+
+/* Contact */
+.contact .panel-b{display:flex;flex-direction:column;gap:16px;padding:28px}
+.contact h2{font-size:clamp(26px,4vw,40px)}
+.contact p{margin:0;color:var(--muted);max-width:56ch}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail code{font:500 15px var(--mono);user-select:all;border:1px solid var(--line);background:var(--bg);padding:9px 14px;border-radius:4px;word-break:break-all}
+footer{color:var(--muted);font-size:12.5px;padding-block:40px 56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.quick div{padding:10px 14px;min-width:0}
+.quick div+div{border-left:1px solid var(--line)}
+.quick dt{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.quick dd{margin:0;font-weight:700;font-size:13.5px}
+.diagram{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto}
+.drow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drow .box{border:1px solid var(--accent);background:var(--accent-dim);padding:4px 10px;border-radius:4px;font-size:12.5px;white-space:nowrap}
+.arr{color:var(--accent)}
+.proof{margin:0;font-size:13px;color:var(--muted)}
+.proof a{color:var(--accent)}
+.about .panel-b p,.card p,.commit li,.commit p{line-height:1.8}
+@media (max-width:620px){.quick{grid-template-columns:minmax(0,1fr)}.quick div+div{border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 .cur{animation:none}*{transition:none!important}}
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:48px 32px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .nav{display:none}
+}
+@media (max-width:620px){
+  .grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .sk{grid-template-columns:minmax(0,1fr);gap:6px}
+  .metric .v{font-size:22px}
+  .metric{padding:14px}
+  section{padding-block:56px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="ok">~</span>/nghiand</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">about</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#education">education</a><a href="#career">career</a>
+    </nav>
+    <a class="btn" href="#contact">contact →</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="cmd"><span class="p">andrew@nghiand</span>:~$ whoami</p>
+      <h1>Andrew Nguyen<span class="cur" aria-hidden="true"></span></h1>
+      <p class="role">Junior DevOps Engineer · Nguyễn Đức Nghĩa</p>
+      <p class="lede">I run an on-prem Kubernetes platform with GitOps, look after 200+ Linux VMs, and turn manual operations into Terraform and Ansible. Currently at Pitel Connect, moving toward cloud and platform engineering.</p>
+      <div class="status"><span><span class="dot"></span>open to new roles</span><span>Ho Chi Minh City · UTC+7</span></div>
+      <dl class="quick">
+        <div><dt>experience</dt><dd>infra since 2024 · DevOps since 12/2025</dd></div>
+        <div><dt>looking for</dt><dd>Full-time DevOps / Cloud</dd></div>
+        <div><dt>graduation</dt><dd>UIT · in progress</dd></div>
+      </dl>
+      <div class="ctas">
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">download CV (PDF)</a>
+        <a class="btn" href="#projects">view projects</a>
+        <a class="btn" href="https://github.com/ducnghiaaa" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Terminal showing project status">
+      <div class="term-bar"><i></i><i></i><i></i><span>andrew@nghiand: ~</span></div>
+<pre><span class="ok">$</span> kubectl get projects
+<span class="mut">NAME              STATUS     ENV</span>
+k8s-gitops        <span class="ok">Running</span>    on-prem
+devsecops-ci      <span class="ok">Running</span>    github
+iac-cmc-cloud     <span class="ok">Running</span>    cmc
+backup-3-2-1      <span class="ok">Running</span>    on-prem
+observability     <span class="ok">Running</span>    on-prem
+this-website      <span class="ok">Running</span>    aws
+minibank-eks      <span class="warn">Building</span>   aws
+
+<span class="ok">$</span> <span class="cur" style="display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:-2px"></span></pre>
+    </div>
+  </div>
+
+  <div class="metrics" role="list">
+    <div class="metric" role="listitem"><span class="k">uptime</span><span class="v">99.997%</span><span class="d">across managed VMs</span></div>
+    <div class="metric" role="listitem"><span class="k">fleet</span><span class="v">200+</span><span class="d">Linux VMs, on-prem + cloud</span></div>
+    <div class="metric" role="listitem"><span class="k">deploy time</span><span class="v">−40%</span><span class="d">after pipeline rework</span></div>
+    <div class="metric" role="listitem"><span class="k">certified</span><span class="v">AWS SAA</span><span class="d">SAA-C03 · 07/2026</span></div>
+  </div>
+
+  <section id="about">
+    <div class="sh"><p class="cmd"><span class="ok">$</span> cat about.md</p><h2>Ops at heart, builder by choice.</h2></div>
+    <div class="about">
+      <div class="panel">
+        <div class="panel-h"><span>about.md</span><span>md</span></div>
+        <div class="panel-b">
+          <p>I started in system administration: hosting, VPS, mail migrations and data center servers. Today I build and run the platform behind a multi-tenant call center product, from Kubernetes and CI/CD to databases, backups and monitoring.</p>
+          <p>I like turning manual steps into code that others can review. My UIT thesis, in progress, is a digital banking system for Amazon EKS built with Terraform, and that is the direction I want to grow: designing and operating large distributed systems across cloud and on-prem.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span>profile.yaml</span><span>yaml</span></div>
+<pre class="yaml"><span class="key">name</span>: Nguyễn Đức Nghĩa
+<span class="key">alias</span>: Andrew
+<span class="key">handle</span>: nghiand
+<span class="key">born</span>: 2004
+<span class="key">location</span>: Ho Chi Minh City, VN
+<span class="key">role</span>: Junior DevOps Engineer
+<span class="key">languages</span>:
+  - Vietnamese <span class="mut"># native</span>
+  - English    <span class="mut"># basic</span>
+<span class="key">open_to</span>: [DevOps, Cloud, Platform]</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sh"><p class="cmd"><span class="ok">$</span> ls ~/projects</p><h2>Things I've shipped.</h2><p>Open a card for what I did and the result.</p></div>
+    <div class="tabs" role="group" aria-label="Filter projects" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><p class="cmd"><span class="ok">$</span> cat skills.txt</p><h2>Toolbox.</h2>
+      <div class="legend"><span><span class="ok">●</span> used in production</span><span>○ labs, thesis, self-study</span></div>
+    </div>
+    <div class="skills" id="skills-list"></div>
+  </section>
+
+  <section id="education">
+    <div class="sh"><p class="cmd"><span class="ok">$</span> cat education.log</p><h2>Education &amp; certifications.</h2></div>
+    <div class="edu">
+      <div class="panel">
+        <div class="panel-h"><span>education</span><span>2 entries</span></div>
+        <div class="panel-b">
+          <div class="item">
+            <span class="meta">in progress</span>
+            <h3>University of Information Technology (UIT)</h3>
+            <p>Thesis (in progress): MiniBank, a microservices-based digital banking system on Amazon EKS applying IaC, GitOps and AI.</p>
+          </div>
+          <div class="item">
+            <span class="meta">graduated 2024</span>
+            <h3>FPT Polytechnic Ho Chi Minh City</h3>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span>certifications</span><span>4 entries</span></div>
+        <div class="panel-b">
+          <div class="item cert-main">
+            <span class="meta acc">SAA-C03 · issued 07/2026</span>
+            <h3>AWS Certified Solutions Architect – Associate</h3>
+            <p>Secure, resilient, high-performing and cost-optimized architectures on AWS.</p>
+          </div>
+          <div class="item"><span class="meta">networking</span><h3>Juniper JNCIA-Junos</h3></div>
+          <div class="item"><span class="meta">microsoft</span><h3>AZ-800 Windows Server Hybrid Core Infrastructure</h3></div>
+          <div class="item"><span class="meta">linux foundation</span><h3>LFS101 Introduction to Linux</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="sh"><p class="cmd"><span class="ok">$</span> git log --graph career</p><h2>From servers to platforms.</h2></div>
+    <div class="log">
+      <div class="commit plan">
+        <div class="graph"><i></i></div>
+        <div><div class="cl"><span class="ref plan">next</span><span class="mut">career goal</span></div>
+          <h3>Cloud / Platform Engineer</h3>
+          <p>Design and run large distributed systems across AWS and on-prem, and build a platform product teams can use on their own.</p></div>
+      </div>
+      <div class="commit head">
+        <div class="graph"><i></i></div>
+        <div><div class="cl"><span class="ref">current</span><span class="mut">12/2025 – present · Pitel Connect</span></div>
+          <h3>Junior DevOps Engineer</h3>
+          <ul>
+            <li>Built a highly available on-prem Kubernetes platform with GitOps and zero-downtime deploys</li>
+            <li>DevSecOps pipelines with GitHub Actions, ArgoCD/AWX and SAST/DAST; deploy time down 40%</li>
+            <li>200+ Linux VMs at 99.997% availability; Terraform on CMC Cloud, Ansible for config</li>
+            <li>3-2-1 backups, Prometheus/Grafana/Loki, ISO 27001 procedures</li>
+          </ul></div>
+      </div>
+      <div class="commit">
+        <div class="graph"><i></i></div>
+        <div><div class="cl"><span class="mut">2024 – 2025 · TSG</span></div>
+          <h3>System Engineer</h3>
+          <ul>
+            <li>L2 support for hosting and VPS (cPanel, Proxmox, MySQL, Nginx)</li>
+            <li>Google Workspace to Exchange Online migrations, Symantec Endpoint rollout</li>
+            <li>Linux and Windows Server hybrid in the data center</li>
+          </ul></div>
+      </div>
+      <div class="commit">
+        <div class="graph"><i></i></div>
+        <div><div class="cl"><span class="mut">2024 · TSG</span></div>
+          <h3>System Engineer Intern</h3>
+          <p>First production access: hosting, VPS and data center servers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="panel contact">
+      <div class="panel-h"><span>contact.sh</span><span class="ok">● online</span></div>
+      <div class="panel-b">
+        <p class="cmd"><span class="ok">$</span> ./contact.sh --role devops</p>
+        <h2>Let's build something reliable.</h2>
+        <p>Open to DevOps, Cloud and Platform Engineering roles. Email is the fastest way to reach me.</p>
+        <div class="mail"><code id="email">nguyenducnghiaa21@gmail.com</code><button class="btn primary" id="copy" type="button">copy</button></div>
+        <div class="ctas" style="margin-top:0">
+          <a class="btn" href="https://github.com/ducnghiaaa" target="_blank" rel="noopener">github/ducnghiaaa ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/nghiand-nguyen" target="_blank" rel="noopener">linkedin/nghiand-nguyen ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Andrew Nguyen · nghiand</span><span>last updated 11/2026</span></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-h"><i></i><i></i><i></i><span id="dlg-file"></span><button class="x" type="button" id="dlg-close">esc ✕</button></div>
+  <div class="dlg-b">
+    <p class="cmd" id="dlg-env"></p>
+    <h2 id="dlg-title"></h2>
+    <div class="tags" id="dlg-tags"></div>
+    <dl>
+      <div id="dlg-problem-row"><dt>problem</dt><dd id="dlg-problem"></dd></div>
+      <div><dt>what_i_did</dt><dd id="dlg-did"></dd></div>
+      <div><dt>result</dt><dd id="dlg-result"></dd></div>
+    </dl>
+    <div><dt class="mut" style="font-size:12px;margin-bottom:6px">architecture</dt><div class="diagram" id="dlg-flow"></div></div>
+    <p class="proof" id="dlg-proof"></p>
+  </div>
+</dialog>
+
+<script>
+const projects = [
+  {id:"k8s-gitops", cat:"kubernetes", title:"HA Kubernetes platform with GitOps", env:"on-prem", status:"running",
+   blurb:"Highly available on-prem Kubernetes where deploys go through Git.",
+   tags:["Kubernetes","ArgoCD","GitHub Actions"],
+   did:"Built and operate a highly available on-prem Kubernetes platform for GitOps delivery. For eight backend services in the dev environment, a workflow waits for the image, a bot commits its digest to the manifests repo, and ArgoCD syncs it.",
+   result:"Zero-downtime deployments. Every deploy traces back to a commit.",
+   flow:"git push → build image → bot commits digest → manifests repo → ArgoCD → cluster"},
+  {id:"devsecops-ci", cat:"automation", title:"DevSecOps pipelines", env:"ci · go / js", status:"running",
+   blurb:"GitHub Actions with SAST/DAST analysis and build optimization for Go and JavaScript apps.",
+   tags:["GitHub Actions","ArgoCD","AWX","SAST/DAST"],
+   did:"Implemented pipelines with GitHub Actions and ArgoCD/AWX, with integrated SAST/DAST analysis and build optimization for Go/JS applications.",
+   result:"Deployment time reduced by 40%.",
+   flow:"git push → GitHub Actions (build, SAST/DAST) → ArgoCD / AWX → environments"},
+  {id:"iac-cmc-cloud", cat:"automation", title:"Infrastructure as code on CMC Cloud", env:"cloud · terraform", status:"running",
+   blurb:"Terraform provisions the infrastructure; Ansible configures it.",
+   tags:["Terraform","Ansible","Ansible Vault","CMC Cloud"],
+   did:"Automated infrastructure provisioning on CMC Cloud with Terraform and system configuration with Ansible, keeping secrets in Ansible Vault.",
+   result:"Infrastructure and configuration are kept as code.",
+   flow:"Terraform → CMC Cloud → Ansible (Vault) → configured servers"},
+  {id:"backup-3-2-1", cat:"resilience", title:"3-2-1 backup and database HA", env:"on-prem", status:"running",
+   blurb:"A 3-2-1 disaster recovery backup, plus a 3-node PostgreSQL cluster with Patroni for dev.",
+   tags:["Backup / DR","PostgreSQL 17","Patroni","Proxmox"],
+   did:"Implemented a 3-2-1 disaster recovery backup solution. Built a three-node PostgreSQL 17 cluster with Patroni and etcd for the dev environment.",
+   result:"Backups met the RPO and RTO targets. Automatic failover was tested on the dev cluster.",
+   flow:"3 copies → 2 media → 1 offsite\nleader ⇄ 2 replicas (Patroni + etcd)"},
+  {id:"observability", cat:"observability", title:"Monitoring and logging stack", env:"on-prem", status:"running",
+   blurb:"Prometheus, Grafana and Loki for system observability.",
+   tags:["Prometheus","Grafana","Loki","Zabbix"],
+   did:"Set up Prometheus, Grafana and Loki for metrics and logs, including a separate Loki tenant for an application team. Investigated an incident where Elasticsearch went read-only after hitting its disk flood stage.",
+   result:"Metrics and logs are available in Grafana.",
+   flow:"nodes / pods → Prometheus / Loki → Grafana"},
+  {id:"this-website", cat:"cloud", title:"This website on S3 + CloudFront", env:"prod · aws", status:"running", repo:"https://github.com/ducnghiaaa/nghiand-portfolio",
+   blurb:"Static site on a private S3 bucket behind CloudFront, built with Terraform and deployed by GitHub Actions.",
+   tags:["S3","CloudFront","ACM","Route 53","Terraform","OIDC"],
+   problem:"Host a portfolio on AWS with HTTPS and a custom domain, for close to $0 a month, without storing AWS keys in CI.",
+   did:"Terraform creates a private S3 bucket readable only by CloudFront (OAC), an ACM certificate and Route 53 records. GitHub Actions assumes an IAM role through OIDC, syncs the site and invalidates the cache.",
+   result:"HTTPS on a custom domain, deploy on push to main, and no long-lived access keys in CI.",
+   flow:"git push → GitHub Actions (OIDC) → S3 (private)\nvisitor → Route 53 → CloudFront (ACM) → S3 (OAC)"},
+  {id:"minibank-eks", cat:"cloud", title:"MiniBank on Amazon EKS", env:"aws · UIT thesis", status:"building", repo:"https://github.com/ducnghiaaa/minibank",
+   blurb:"Thesis in progress: a microservices-based digital banking system for EKS with IaC, GitOps and AI.",
+   tags:["Terraform","Aurora","Cognito","SNS/SQS","Go"],
+   problem:"Run a microservices banking system on AWS with infrastructure as code, GitOps and cost control.",
+   did:"Done so far: multi-account setup with guardrail SCPs, VPC, ECR, SNS/SQS, Cognito and Aurora Serverless v2 in Terraform, with plans run on pull requests through OIDC. The account service covers opening, transfers and history.",
+   result:"In progress. The EKS cluster, GitOps and AI parts are next.",
+   flow:"done: VPC / ECR / SNS + SQS / Cognito / Aurora → next: EKS → GitOps → AI"}
+];
+const skills = [
+  ["cloud & virtualization",[["AWS S3 / CloudFront / IAM",1],["CMC Cloud",1],["Proxmox VE",1],["AWS VPC / Aurora / Cognito / SQS",0]]],
+  ["containers",[["Kubernetes",1],["Docker Compose",1],["Helm",0]]],
+  ["infra as code",[["Terraform",1],["Ansible",1],["AWX",1]]],
+  ["ci/cd & security",[["GitHub Actions",1],["ArgoCD",1],["SAST / DAST",1],["ISO 27001",1]]],
+  ["observability",[["Prometheus",1],["Grafana",1],["Loki",1],["Zabbix",1]]],
+  ["data & messaging",[["PostgreSQL",1],["MariaDB",1],["Redis",1],["RabbitMQ",1],["MinIO",1]]],
+  ["web & voice",[["Nginx",1],["VoIP / FreeSWITCH",1],["cPanel",1]]],
+  ["systems",[["Linux",1],["Windows Server",1],["Bash",1],["Python",1],["Git",1]]]
+];
+
+const $ = id => document.getElementById(id);
+const cats = ["all", ...new Set(projects.map(p => p.cat))];
+let current = "all";
+const stClass = s => s==="running" ? "ok" : "warn";
+
+function renderTabs(){
+  $("tabs").innerHTML = cats.map(c => `<button class="tab" type="button" aria-pressed="${c===current}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("grid").innerHTML = projects.filter(p => current==="all" || p.cat===current).map(p => `
+    <button class="card" type="button" data-id="${p.id}">
+      <div class="panel-h"><span>${p.id}</span><span class="st ${stClass(p.status)}">${p.status}</span></div>
+      <div class="body">
+        <span class="meta">${p.cat} · ${p.env}</span>
+        <h3>${p.title}</h3>
+        <p>${p.blurb}</p>
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        <span class="go">${p.repo ? "public repo" : "internal project"} · view details →</span>
+      </div>
+    </button>`).join("");
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; current = b.dataset.cat; renderTabs(); renderGrid(); });
+
+const dlg = $("dlg");
+$("grid").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if(!c) return;
+  const p = projects.find(x => x.id===c.dataset.id);
+  $("dlg-file").textContent = "~/projects/" + p.id + "/README.md";
+  $("dlg-env").textContent = p.cat + " · " + p.env + " · " + p.status;
+  $("dlg-title").textContent = p.title;
+  $("dlg-tags").innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+  $("dlg-problem-row").hidden = !p.problem; $("dlg-problem").textContent = p.problem || ""; $("dlg-did").textContent = p.did; $("dlg-result").textContent = p.result;
+  $("dlg-flow").innerHTML = p.flow.split("\n").map(line => `<div class="drow">${
+    line.split(" → ").map(s => `<span class="box">${s}</span>`).join('<span class="arr">→</span>')}</div>`).join("");
+  $("dlg-proof").innerHTML = p.repo
+    ? `Source code: <a href="${p.repo}" target="_blank" rel="noopener">${p.repo.replace("https://","")} ↗</a>`
+    : "Internal company project. The code is private; the diagram leaves out hostnames and customer details.";
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute("open","");
+});
+$("dlg-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if(e.target===dlg) dlg.close(); });
+
+$("skills-list").innerHTML = skills.map(([g,items]) => `
+  <div class="sk"><h3>${g}</h3><ul>${items.map(([n,prod]) =>
+    `<li class="${prod?"prod":"lab"}" title="${prod?"used in production":"labs / self-study"}">${n}</li>`).join("")}</ul></div>`).join("");
+
+$("copy").addEventListener("click", async e => {
+  const btn = e.currentTarget, el = $("email");
+  try { await navigator.clipboard.writeText(el.textContent); btn.textContent = "copied ✓"; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "press ⌘C"; }
+  setTimeout(() => btn.textContent = "copy", 1800);
+});
+
+const navLinks = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting)
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+en.target.id)); }), {rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+
+renderTabs(); renderGrid();
+</script>
+</body>
+</html>
