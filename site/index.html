@@ -289,7 +289,7 @@ const pods='<g><path d="M60 8l24 12v26L60 58 36 46V20z" fill="#bfe6ff"/><path d=
 const steps=[
  ['12/2024 – 06/2025','System Engineer Intern','InterData',['server','proxmox','nginx','cpanel'],rack,'Servers, hosting, VPS'],
  ['07/2025 – 12/2025','System Engineer','TSG',['m365','microsoftazure','microsoftexchange','windows','fortinet','vmware'],mail,'Microsoft 365, networks, VMware'],
- ['12/2025 – <mark>now</mark>','Junior DevOps Engineer','Pitel Connect',['kubernetes','docker','ansible','argo','prometheus','grafana','loki','postgresql'],pods,'Kubernetes, automation, monitoring'],
+ ['12/2025 – <mark>now</mark>','Junior DevOps Engineer','Pitel Connect',['kubernetes','docker','ansible','argo','prometheus','grafana','loki','postgresql'],pods,'Servers, Kubernetes, monitoring'],
  ['Next','DevOps, Cloud or Platform','Open to new roles',['aws','kubernetes'],cloud]];
 $('stairs').innerHTML=steps.map((s,n)=>`<button type="button" role="tab" id="step-${n}" aria-controls="panel"><svg class="obj" viewBox="0 0 120 112" aria-hidden="true">${s[4]}</svg><span class="dt">${s[0]}</span><b>${s[1]}</b><span>${s[2]}</span>${s[5]?`<em>${s[5]}</em>`:''}${logos(s[3])}<span class="more"></span></button>`).join('')+`<svg class="me" id="me" viewBox="0 0 120 112" aria-hidden="true">${me}</svg>`;
 const tabs=[...$('stairs').querySelectorAll('button')];
@@ -327,7 +327,7 @@ const pics={
  back:`${db(30,44,'var(--pic)')}${db(92,44,'#1a93e6')}<path d="M164 18v100" stroke="var(--pic)" stroke-width="3" stroke-dasharray="7 8"/>${db(202,44,'#e8b800')}<path d="M188 30l38-20 38 20" fill="none" stroke="var(--pic)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
  ha:`<rect x="22" y="10" width="256" height="116" rx="12" fill="none" stroke="var(--pic)" stroke-width="3"/>${db(126,28,'#e8b800')}${db(48,66,'#1a93e6')}${db(204,66,'#1a93e6')}<path d="M120 48L88 56M180 48l32 8" stroke="var(--pic)" stroke-width="4" stroke-linecap="round"/>`};
 const work=[
- ['set','Automated server setup','Set up the same way every time.',['ansible','linux'],'Ansible configures the systems, with secrets kept in Ansible Vault.'],
+ ['set','Server maintenance and automation','<mark>200+ Linux servers</mark> patched, maintained and set up the same way.',['linux','proxmox','ansible'],'Security patching and lifecycle management for 200+ on-premises and cloud Linux VMs. Ansible configures the systems, with secrets kept in Ansible Vault.'],
  ['check','Security checks','Code is <mark>scanned automatically</mark>.',['githubactions','argo','awx','sast'],'GitHub Actions pipelines with ArgoCD and AWX, SAST/DAST analysis and build optimization for Go and JavaScript. Deployment time cut from 20 to 5 minutes.'],
  ['rel','Releases','Every release <mark>traces back</mark> to the change behind it.',['kubernetes','argo','githubactions'],'Highly available on-prem Kubernetes platform with GitOps. For eight backend services in the dev environment, a bot commits the image digest and ArgoCD syncs it.'],
  ['watch','Monitoring','Find the cause when something breaks.',['prometheus','grafana','loki','zabbix'],'Prometheus, Grafana, Loki and Zabbix, including a separate Loki tenant for an application team. Investigated an incident where Elasticsearch went read-only after reaching its disk flood stage.'],
