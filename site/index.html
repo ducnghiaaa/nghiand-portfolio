@@ -70,7 +70,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1 mark{white-space:nowrap}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;height:536px;border-bottom:4px solid var(--ink)}
-.stairs button{position:relative;border:0;font:inherit;line-height:1.5;color:inherit;text-align:left;align-items:flex-start;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:2px;height:var(--h);background:var(--bgc);border-radius:10px 10px 0 0}
+.stairs button{scroll-margin-top:72px;position:relative;border:0;font:inherit;line-height:1.5;color:inherit;text-align:left;align-items:flex-start;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:2px;height:var(--h);background:var(--bgc);border-radius:10px 10px 0 0}
 
 .stairs button:nth-child(1){--h:232px;--bgc:var(--s1)}
 .stairs button:nth-child(2){--h:290px;--bgc:var(--s2)}
@@ -185,15 +185,23 @@ footer{padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));font-size
   .top nav{display:none}
   .roles{grid-template-columns:minmax(0,1fr)}.role ul{grid-template-columns:repeat(2,minmax(0,1fr))}.role li{font-size:15px}
   .wins,.wins.eq,.wins:not(.eq),.cards,.certs,.parts{grid-template-columns:minmax(0,1fr)}
-  .stairs{display:flex;flex-direction:column;align-items:flex-start;height:auto;border-bottom:0;border-left:4px solid var(--ink);gap:8px;margin-top:22px}
-  .stairs button,.stairs button:nth-child(n){height:auto;border-radius:0 12px 12px 0;padding:12px 96px 12px 12px}
-  .stairs button:nth-child(1){width:76%}.stairs button:nth-child(2){width:84%}.stairs button:nth-child(3){width:92%}
-  .stairs button:nth-child(4){width:100%;border:3px dashed var(--acc);border-left:0}
-  .hint{position:static;margin:22px 0 0}.hint svg{display:none}.hint span{max-width:none}.hint.done{display:none}
-  .stairs{margin-top:12px!important}.stairs .more{margin-top:12px}.stairs button[aria-selected=true]::after{display:none}
-  .stairs .obj{bottom:auto;top:50%;left:auto;right:6px;margin:-40px 0 0;width:86px;height:80px}
-  .stairs .me{width:86px;height:80px}
+  .stairs{display:flex;flex-direction:column;align-items:stretch;height:auto;border-bottom:0;gap:10px}
+  .stairs button,.stairs button:nth-child(n){width:100%;height:auto;border-radius:12px;padding:14px 92px 14px 14px}
+  .stairs button:nth-child(4){border:3px dashed var(--acc)}
+  .stairs button[aria-selected=true]::after{display:none}
+  .stairs .more{margin-top:12px}
+  .stairs .obj{bottom:auto;top:50%;left:auto;right:6px;margin:-40px 0 0;width:80px;height:75px}
+  .stairs .me{width:80px;height:75px}
+  .stairs .panel{scroll-margin-top:72px;margin-bottom:14px}
+  .stairs .panel h2{display:none}
+  .stairs .panel .wins{gap:10px}
+  .stairs .win{padding:16px}.stairs .win .row{margin-bottom:10px}.stairs .win strong{font-size:24px;line-height:1.15}
+  .hint{position:static;margin:22px 0 10px}.hint svg{display:none}.hint span{max-width:none;background:none;color:var(--soft);padding:0}.hint.done{display:none}
+  .stairs{margin-top:12px}
+  .hero p{font-size:17px}
+  .btns{width:100%}.hero .btns .btn{flex:1;justify-content:center}
 }
+@media(max-width:360px){.role ul,.parts{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.stairs .me.go,.hint.done,.stairs .obj{transition:none}.stairs .more{animation:none!important}html{scroll-behavior:auto}}
 </style>
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
@@ -239,7 +247,7 @@ footer{padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));font-size
 <button class="mode" id="mode" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></header>
 
 <main class="gut"><div class="in">
-<div class="hero"><div><h1>Learn every day,<br><mark>build what lasts</mark></h1><p><b>Andrew Nguyen</b> (Nguyễn Đức Nghĩa), Junior DevOps Engineer in Ho&nbsp;Chi&nbsp;Minh&nbsp;City<br>Open to DevOps, Cloud and Platform roles</p></div>
+<div class="hero"><div><h1>Learn every day,<br><mark>build what lasts</mark></h1><p><b>Andrew Nguyen</b> <span style="white-space:nowrap">(Nguyễn Đức Nghĩa)</span>, Junior DevOps Engineer in Ho&nbsp;Chi&nbsp;Minh&nbsp;City<br>Open to DevOps, Cloud and Platform roles</p></div>
 <div class="btns"><a class="btn main" href="cv.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn" href="#contact">Contact</a></div></div>
 <div class="stage"><p class="hint" id="hint"><span>Click a step to see more</span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 6c26 2 38 18 36 44M33 40l11 11 10-12"/></svg></p><div class="stairs" id="stairs" role="tablist" aria-label="Career steps"></div></div>
 
@@ -287,8 +295,8 @@ const me='<g><path d="M50 78l-5 33M66 78l9 33" stroke="var(--pic)" stroke-width=
 const cloud='<g><path d="M28 92a24 24 0 012-48 34 34 0 0164-6 27 27 0 01-2 54z" fill="#35b1ff"/><path d="M28 92a24 24 0 01-20-32 24 24 0 0026 14h84a27 27 0 01-26 18z" fill="#1a93e6"/><path d="M60 80V54M48 64l12-12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>';
 const pods='<g><path d="M60 8l24 12v26L60 58 36 46V20z" fill="#bfe6ff"/><path d="M36 20l24 12 24-12M60 32v26" fill="none" stroke="#06203a55" stroke-width="2"/><path d="M34 58l24 12v26l-24 14-24-14V70z" fill="#ffe04a"/><path d="M10 70l24 12 24-12M34 82v28" fill="none" stroke="#06203a55" stroke-width="2"/><path d="M86 58l24 12v26l-24 14-24-14V70z" fill="var(--pic)"/><path d="M62 70l24 12 24-12M86 82v28" fill="none" stroke="#ffffff55" stroke-width="2"/></g>';
 const steps=[
- ['12/2024 – 06/2025','System Engineer Intern','InterData',['server','proxmox','nginx','cpanel'],rack,'Servers, hosting, VPS'],
- ['07/2025 – 12/2025','System Engineer','TSG',['m365','microsoftazure','microsoftexchange','windows','fortinet','vmware'],mail,'Microsoft 365, networks, VMware'],
+ ['01/2024 – 06/2024','System Engineer Intern','InterData',['server','proxmox','nginx','cpanel'],rack,'Servers, hosting, VPS'],
+ ['07/2024 – 11/2025','System Engineer','TSG',['m365','microsoftazure','microsoftexchange','windows','fortinet','vmware'],mail,'Microsoft 365, networks, VMware'],
  ['12/2025 – <mark>now</mark>','Junior DevOps Engineer','Pitel Connect',['kubernetes','docker','ansible','argo','prometheus','grafana','loki','postgresql'],pods,'Servers, Kubernetes, monitoring'],
  ['Next','DevOps, Cloud or Platform','Open to new roles',['aws','kubernetes'],cloud]];
 $('stairs').innerHTML=steps.map((s,n)=>`<button type="button" role="tab" id="step-${n}" aria-controls="panel"><svg class="obj" viewBox="0 0 120 112" aria-hidden="true">${s[4]}</svg><span class="dt">${s[0]}</span><b>${s[1]}</b><span>${s[2]}</span>${s[5]?`<em>${s[5]}</em>`:''}${logos(s[3])}<span class="more"></span></button>`).join('')+`<svg class="me" id="me" viewBox="0 0 120 112" aria-hidden="true">${me}</svg>`;
@@ -299,6 +307,8 @@ const panels=[
  ['Junior DevOps Engineer at Pitel Connect',null],
  ['What I am working toward',[['kubernetes','CKA','Certified Kubernetes Administrator, in progress'],['aws terraform helm','Cloud','AWS services in production, Terraform and Helm'],['bot','AI agents','Managing their whole lifecycle']]]];
 let sel=2;
+const phone=matchMedia('(max-width:600px)');
+const place=()=>{const pn=$('panel');if(phone.matches)tabs[sel].after(pn);else document.querySelector('.stage').after(pn)};
 const put=n=>{const b=tabs[n],small=matchMedia('(max-width:600px)').matches;
  const x=small?b.offsetLeft+b.offsetWidth-92:b.offsetLeft+b.offsetWidth/2-60,y=small?b.offsetTop+b.offsetHeight/2-40:b.offsetTop-112;
  $('me').style.transform=`translate(${x}px,${y}px)`};
@@ -308,8 +318,9 @@ const show=n=>{sel=n;tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);
  body.classList.toggle('eq',!!list);
  if(list)body.innerHTML=list.map(t=>`<div class="win"><div class="row">${t[0].split(' ').map(k=>k==='>'?'<i></i>':`<span data-i="${k}"></span>`).join('')}</div><strong>${t[1]}</strong><span>${t[2]}</span></div>`).join('');
  else{body.replaceChildren($('now-tiles').content.cloneNode(true));drawFleet()}
- fill(body);put(n)};
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);$('hint').classList.add('done');$('stairs').classList.add('used');$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:matchMedia('(max-width:600px)').matches?'start':'nearest'})}));
+ fill(body);place();put(n)};
+phone.addEventListener('change',()=>{place();put(sel)});
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);$('hint').classList.add('done');$('stairs').classList.add('used');(phone.matches?t:$('panel')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:matchMedia('(max-width:600px)').matches?'start':'nearest'})}));
 $('stairs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=(sel+d+4)%4;show(n);tabs[n].focus()});
 const drawFleet=()=>{let f='';for(let i=0;i<200;i++)f+=`<rect x="${i%40*10}" y="${Math.floor(i/40)*12.8}" width="8" height="8" rx="2" fill="${i%40===0?'#e3a500':i*7%3?'#0068d0':'#1a93e6'}"/>`;$('fleet').innerHTML=f};
 show(2);put(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{$('me').classList.add('go');put(sel)}));
