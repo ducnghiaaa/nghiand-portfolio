@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay đường dưới</title>
+<meta name="description" content="Kế hoạch leo rank cho cặp AD và SP từ Bạch Kim lên Lục Bảo, Kim Cương. Dữ liệu bản 26.24.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d4444'/><path d='M7 6v19h19' fill='none' stroke='%23ffd35c' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1a1b);--ink:light-dark(#10262a,#e6f0ee);--soft:light-dark(#4c6266,#a3b9b7);--line:light-dark(#d3dfdd,#28403f);
+--tint:light-dark(#e6f2ef,#122829);--deep:#0d4444;--acc:light-dark(#c23a14,#ff8a64);--bar:light-dark(#17807a,#3fb3a8);--good:light-dark(#0f6d50,#66d0a4)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:18px;line-height:1.35;font-weight:700;margin-bottom:6px}
+p{max-width:68ch}
+ul,ol{padding-left:20px}li{margin:5px 0;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff8a64;outline-offset:2px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:0 auto}
+.tint{background:var(--tint)}
+.lead{color:var(--soft);margin-bottom:24px}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 44px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 36px}
+.sub{margin-top:36px}
+
+.hero{background:var(--deep);color:#f2faf8;padding-block:clamp(24px,3.5vw,48px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#cbe2de;margin-top:16px}
+.hero p b{color:#fff}
+.map{width:100%;max-width:540px;display:block;margin:0 auto;border-radius:6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.steps button{min-height:44px;padding:0 14px;border:1px solid #5d8f8b;background:none;border-radius:4px;color:#e4f3f0;cursor:pointer;font-size:15px}
+.steps button:hover{background:#17595a}
+.steps button[aria-pressed=true]{background:#ffd35c;border-color:#ffd35c;color:#10262a;font-weight:600}
+.say{margin-top:18px;min-height:190px}
+.say h3{color:#fff;font-size:19px}
+.say dl{display:grid;grid-template-columns:36px 1fr;gap:6px 10px;margin-top:8px;color:#dcecea}
+.say dt{font-weight:700}.say dt:nth-of-type(1){color:#ffd35c}.say dt:nth-of-type(2){color:#8fe0ff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 0;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{text-decoration:underline}
+
+.alert{border:2px solid var(--acc);border-radius:6px;padding:18px 20px}
+.alert h3{color:var(--acc)}
+.pair{border-top:3px solid var(--bar);padding-top:14px}
+.pair .role{color:var(--soft);font-size:14px;margin-bottom:8px}
+.bars{display:grid;gap:12px;max-width:820px}
+.bars div{display:grid;grid-template-columns:170px 1fr 150px;gap:14px;align-items:center}
+.bars i{display:block;height:20px;background:var(--bar);border-radius:0 3px 3px 0}
+.bars span{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft)}.bars span b{color:var(--ink);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600}
+.wrap{overflow-x:auto}
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+select{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--soft);border-radius:4px;background:var(--bg)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px}
+.res li{display:flex;justify-content:space-between;gap:12px;max-width:none;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.res ul{list-style:none;padding:0}
+.res em{font-style:normal;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.res em b{color:var(--ink);font-size:16px;margin-right:6px}
+.bad{color:var(--acc)}.ok{color:var(--good)}
+.line{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--bar);margin-top:8px}
+.line div{padding:12px 12px 0 0}.line b{display:block;font-size:22px;line-height:1.2}.line span{font-size:14px;color:var(--soft)}
+footer{font-size:14px}footer li{overflow-wrap:anywhere}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{order:2}.say{min-height:0}
+.line{grid-template-columns:repeat(3,1fr);row-gap:8px}
+.bars div{grid-template-columns:1fr auto;gap:4px 12px}.bars i{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+<div>
+<h1>Đường dưới thắng nhờ hai người làm cùng một việc</h1>
+<p>Kế hoạch cho cặp AD và SP đang ở Bạch Kim, mục tiêu Lục Bảo rồi Kim Cương. Chọn từng giai đoạn để xem hai người đứng đâu và đi đâu.</p>
+<div class="steps" id="steps"></div>
+<div class="say" id="say" aria-live="polite"></div>
+</div>
+<figure><svg class="map" id="map" viewBox="0 0 400 400" role="img" aria-label="Sơ đồ Summoner's Rift với vị trí AD và SP theo giai đoạn"></svg></figure>
+</div></header>
+
+<nav aria-label="Mục lục"><div class="band" style="padding-block:0"><div class="in">
+<a href="#mua">Mùa giải</a><a href="#tuong">Tướng và cặp</a><a href="#counter">Counter</a><a href="#lane">Đi đường</a><a href="#mid">Giữa trận</a><a href="#late">Cuối trận</a><a href="#tap">Lịch tập</a><a href="#build">Lên đồ</a><a href="#nguon">Nguồn</a>
+</div></div></nav>
+
+<main>
+<section class="band" id="mua"><div class="in">
+<h2>Biết trước: rank reset sau ngày 6/1/2027</h2>
+<div class="two" style="margin-top:18px">
+<div class="alert"><h3>Ngày 6/1, 23:59 giờ máy chủ: hết mùa</h3>
+<p>Hàng chờ rank tạm đóng, sau đó mở Ranked Rush. Mọi người đánh một trận phân hạng rồi bắt đầu từ Sắt IV. Ghép trận vẫn theo trình độ, LP mỗi trận thắng cao hơn bình thường và giảm dần khi rank đuổi kịp trình độ.</p></div>
+<div><h3>Nên làm gì</h3><ul>
+<li><b>Đến 6/1:</b> đánh rank để chốt hạng cuối mùa nếu muốn, nhưng coi đây là tuần luyện cặp tướng.</li>
+<li><b>Khi Ranked Rush mở:</b> vào với đúng ba cặp đã tập, không thử tướng mới trong rank.</li>
+<li><b>Trước khi đánh:</b> đọc ghi chú bản 27.1. Riot chưa nêu ngày mở chính xác và cũng chưa nói riêng về luật duo trong giai đoạn này.</li></ul></div>
+</div></div></section>
+
+<section class="band tint" id="tuong"><div class="in">
+<h2>Ba cặp là đủ, đánh Miss Fortune và Leona trước</h2>
+<p class="lead">Mỗi cặp có một kiểu thắng khác nhau, nên luôn có phương án khi bị cấm hoặc bị khắc. Hai người dùng chung một kế hoạch, không chọn tướng riêng lẻ.</p>
+<div class="three">
+<div class="pair"><h3>Miss Fortune + Leona</h3><p class="role">Lao vào. Cặp chính.</p><ul>
+<li>Leona bật W, E vào rồi Q choáng. MF đặt E lên mục tiêu và bắn ngay.</li>
+<li>Từ cấp 6: Leona R trước, trúng rồi MF mới R.</li>
+<li>Khi chờ: MF dùng Q nảy qua lính sắp chết để cấu máu.</li>
+<li>Tránh khi địch có Morgana: khiên đen chặn hết khống chế.</li></ul></div>
+<div class="pair"><h3>Jhin + Zyra</h3><p class="role">Cấu máu và bắt lẻ.</p><ul>
+<li>Zyra gây sát thương trước, Jhin W trúng mục tiêu đã dính dấu sẽ trói.</li>
+<li>Jhin giữ viên thứ tư cho lúc đối thủ last-hit.</li>
+<li>Cấu đến khoảng 40% máu rồi mới lao vào kết liễu.</li>
+<li>Cả hai yếu cơ động: không đẩy cao khi chưa thấy rừng địch.</li></ul></div>
+<div class="pair"><h3>Jinx + Lulu</h3><p class="role">Bảo kê, thắng về cuối.</p><ul>
+<li>Đi đường an toàn, không cần thắng đường. Mục tiêu là không chết và đủ lính.</li>
+<li>Lulu giữ W và R cho kẻ lao vào Jinx, không dùng để cấu máu.</li>
+<li>Jinx có hạ gục là chạy tiếp tới mục tiêu hoặc trụ gần nhất.</li>
+<li>Tránh chọn Lulu khi địch đã khóa Leona (Lulu thắng 47,2%).</li></ul></div>
+</div>
+<p class="sub"><b>SP tập thêm Braum.</b> Đây là lựa chọn thay thế tốt khi địch có móc: thắng Blitzcrank 53,0% và Thresh 51,7%. AD chỉ cần đánh thường để cộng đủ nội tại choáng của Braum.</p>
+
+<h3 class="sub">Các cặp đang thắng nhiều ở bản 26.24</h3>
+<p class="note" style="margin:0 0 16px">MetaBot, mọi bậc rank, cập nhật 30/12. Thanh bắt đầu từ mốc 50%.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Miss Fortune + Leona: 53,67% qua 197.000 trận theo METAsrc, do unplayed.gg dẫn lại. Nguồn khác cách tính nên không đặt chung thanh.</p>
+</div></section>
+
+<section class="band" id="counter"><div class="in">
+<h2>Chọn SP theo kiểu SP của địch</h2>
+<p class="lead">Ở đường dưới, SP quyết định kèo nhiều hơn AD. Nếu được, để SP chọn sau.</p>
+<table class="stack"><thead><tr><th>Địch có</th><th>Nên lấy</th><th>Cách đánh</th></tr></thead><tbody>
+<tr><td>Móc: Blitzcrank, Nautilus, Thresh</td><td data-l="Nên lấy">Braum hoặc Leona. Rell rất tốt trước Nautilus (55,7%)</td><td data-l="Cách đánh">Đứng sau lính. Móc trượt là lúc tiến lên đánh ngay.</td></tr>
+<tr><td>Lao vào: Leona, Rell, Alistar</td><td data-l="Nên lấy">Zilean thắng Leona 52,8%. Không lấy Lulu trước Leona</td><td data-l="Cách đánh">Đứng cách nhau để không dính chung. Giữ khống chế cho lúc họ vừa vào.</td></tr>
+<tr><td>Bảo kê: Lulu, Milio, Nami</td><td data-l="Nên lấy">Leona trước Lulu (52,8%), Blitzcrank trước Milio (53,0%), Braum cho cả ba</td><td data-l="Cách đánh">Ép từ cấp 2 và 3, trước khi họ có đồ. Ép ra khiên rồi mới lao vào.</td></tr>
+<tr><td>Yuumi</td><td data-l="Nên lấy">Braum 57,7%, Leona 56,3%, Thresh 54,8%</td><td data-l="Cách đánh">Đường gần như 2 đánh 1. Đẩy và đánh sớm, đừng để trận kéo dài.</td></tr>
+<tr><td>Pháp sư cấu máu: Xerath, Lux, Zyra</td><td data-l="Nên lấy">SP có lao vào hoặc móc. Blitzcrank thắng Xerath 55,3%</td><td data-l="Cách đánh">Né kỹ năng trói rồi lao vào. Đừng đứng yên đổi máu từ xa.</td></tr>
+</tbody></table>
+<div class="sub"><h3>Tra kèo từng tướng</h3>
+<div class="pick"><label for="champ">Tướng</label><select id="champ"></select><span id="over" class="ok"></span></div>
+<div class="res" id="res"></div>
+<p class="note">OP.GG, bản 16.24 (cách OP.GG đánh số bản 26.24), Lục Bảo trở lên. Chỉ hiện kèo từ 1.000 trận. Chênh 1 đến 2% là nhỏ; quen tướng thường quan trọng hơn.</p></div>
+<div class="sub two">
+<div><h3>AD chọn nhanh</h3><ul><li>Địch lấy Ezreal, Caitlyn: Jhin hoặc Jinx.</li><li>Địch lấy Kai'Sa: Jinx (53,5%).</li><li>Địch lấy Twitch: đừng lấy Jinx (45,7%).</li><li>Địch lấy Yasuo hoặc Swain: đừng lấy Jhin (khoảng 46%).</li></ul></div>
+<div><h3>Cấm</h3><ul><li>Định đánh MF + Leona: cấm Morgana.</li><li>Định đánh Jinx + Lulu: cấm Twitch hoặc Leona.</li><li>Định đánh Jhin + Zyra: cấm Blitzcrank hoặc Yasuo.</li></ul><p class="note">Gợi ý theo bộ kỹ năng và kèo ở trên.</p></div>
+</div></div></section>
+
+<section class="band tint" id="lane"><div class="in">
+<h2>Đi đường: tranh cấp 2, đổi máu có lý do, về đúng lúc</h2>
+<div class="two" style="margin-top:22px">
+<div><h3>Cấp 1 đến cấp 2</h3><ul>
+<li>Lính ra lúc 0:30. Có mặt sớm và chiếm bụi trước.</li>
+<li>Cả hai cùng đánh đợt đầu để lên cấp 2 trước. Mốc thường dùng: hết đợt 1 và 3 lính cận chiến đợt 2.</li>
+<li>Tiến lên <b>trước khi</b> con lính cuối chết, để vừa lên cấp là dùng được kỹ năng.</li>
+<li>Địch sắp lên trước: lùi ngay, bỏ một hai lính.</li></ul></div>
+<div><h3>Khi nào đổi chiêu</h3><ul>
+<li>AD địch đang vung tay last-hit: đánh một phát rồi lùi.</li>
+<li>Kỹ năng chính của địch vừa trượt: có vài giây để ép.</li>
+<li>Lính mình đông hơn hoặc bằng. Đánh giữa đợt lính địch lớn thường lỗ máu.</li>
+<li>Cả hai cùng trong tầm. Một người đánh, một người đứng xa là đổi lỗ.</li></ul></div>
+<div><h3>Lao vào khi có đủ</h3><ul>
+<li>Biết rừng địch ở đâu, hoặc sông đã có mắt.</li>
+<li>Kỹ năng khống chế và mana của cả hai sẵn sàng.</li>
+<li>Hơn cấp, hơn máu hoặc địch vừa mất phép bổ trợ.</li>
+<li>SP gọi mục tiêu trước khi vào. AD theo ngay, không chờ xem kết quả.</li></ul></div>
+<div><h3>SP đứng ở đâu</h3><ul>
+<li>Ngang AD, lệch về phía bụi, không đứng thẳng hàng sau lưng AD.</li>
+<li>AD tiến last-hit thì SP tiến theo để dọa.</li>
+<li>Ra vào bụi để địch mất dấu và phải lùi.</li>
+<li>Trước khi đi cắm mắt: báo, để AD lùi về phía trụ.</li></ul></div>
+</div>
+<h3 class="sub">Điều khiển đợt lính</h3>
+<table class="stack"><thead><tr><th>Cách</th><th>Dùng khi</th><th>Làm thế nào</th></tr></thead><tbody>
+<tr><td>Giữ lính</td><td data-l="Dùng khi">Đang hơn, hoặc sợ bị gank</td><td data-l="Làm">Để dư khoảng 3 lính địch, ngoài tầm trụ mình. Chỉ đánh khi lính sắp chết.</td></tr>
+<tr><td>Dồn lính</td><td data-l="Dùng khi">Trước khi về, trước rồng, trước khi đẩy trụ</td><td data-l="Làm">Chỉ giết lính phép, dồn 2 đến 3 đợt rồi đẩy hết vào trụ.</td></tr>
+<tr><td>Đẩy nhanh</td><td data-l="Dùng khi">Địch vừa chết hoặc vừa về</td><td data-l="Làm">Cả hai cùng dọn, cho lính vào trụ địch rồi đi việc khác.</td></tr>
+</tbody></table>
+<div class="sub two">
+<div><h3>Về nhà</h3><ul><li>Đẩy lính vào trụ địch <b>rồi</b> mới về, hai người về cùng lúc.</li><li>Đừng ôm 1.200 đến 2.000 vàng ở lại đường.</li><li>Vừa hạ được địch: ưu tiên đẩy lính và lấy mảnh trụ. Máu thấp thì về ngay.</li></ul></div>
+<div><h3>Nhiệm vụ đường dưới</h3><ul><li>AD cần 1.350 điểm, có điểm thụ động khi ở đúng đường. Lính 3 điểm, hạ gục 15, mảnh trụ 40, phá trụ 50.</li><li>Xong nhận 300 vàng và ô riêng cho giày. Vì vậy đừng bỏ đường quá sớm.</li><li>SP xong nhiệm vụ mua mắt kiểm soát còn 40 vàng.</li><li>Mảnh trụ không còn biến mất ở phút 14.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="mid"><div class="in">
+<h2>Giữa trận: lính trước, mục tiêu sau</h2>
+<div class="line">
+<div><b>5:00</b><span>Rồng đầu, hồi sau 5 phút</span></div><div><b>8:00</b><span>Sâu hư không, một lần</span></div><div><b>14:00</b><span>Xe đẩy ra mỗi 25 giây</span></div><div><b>15:00</b><span>Sứ giả, một lần</span></div><div><b>20:00</b><span>Baron, hồi sau 6 phút</span></div><div><b>4 rồng</b><span>Có linh hồn, sau đó là rồng ngàn tuổi</span></div></div>
+<div class="sub three">
+<div><h3>Trước rồng</h3><ol><li>Còn 90 giây: SP về mua mắt, AD bắt đầu đẩy lính.</li><li>Còn 60 giây: SP cắm và quét mắt ở sông cùng rừng.</li><li>Còn 30 giây: lính đã vào trụ địch, AD đi cùng đội vào khu rồng.</li><li>Đến muộn và ít người hơn: bỏ rồng, đổi lấy trụ hoặc lính.</li></ol></div>
+<div><h3>Khi trụ dưới đã gãy</h3><ul><li>AD chuyển vào đường giữa: đường ngắn, dễ lui, gần cả hai mục tiêu. Người đi giữa sang cánh.</li><li>Nếu nhiệm vụ AD gần xong, làm nốt rồi hãy chuyển.</li><li>AD không một mình đẩy cánh khi không thấy ít nhất ba địch.</li></ul></div>
+<div><h3>SP đi hỗ trợ</h3><ul><li>Đi khi lính vừa vào trụ địch, hoặc AD đang về.</li><li>Không đi khi lính địch đang dồn vào trụ mình: AD sẽ bị ép 1 đánh 2.</li><li>Đi qua rừng mình để không bị thấy. Không có kèo thì cắm mắt rồi quay lại.</li><li>Khi SP vắng, AD chỉ ăn lính an toàn và không đẩy.</li></ul></div>
+</div></div></section>
+
+<section class="band tint" id="late"><div class="in">
+<h2>Cuối trận: AD sống thì đội có cơ hội thắng</h2>
+<div class="two" style="margin-top:22px">
+<div><h3>AD trong giao tranh</h3><ul><li>Đánh mục tiêu gần nhất bắn được an toàn, không vượt tuyến để tìm AD địch.</li><li>Vào sau: chờ địch dùng khống chế chính rồi mới tiến.</li><li>Di chuyển giữa mỗi phát đánh. Giữ Tốc Biến để thoát.</li><li>Không vào rừng tối trước SP và đỡ đòn.</li></ul></div>
+<div><h3>SP trong giao tranh</h3><ul><li>Trước trận, quyết định một việc: mở giao tranh hay bảo vệ AD.</li><li>AD đang mạnh nhất đội: giữ khống chế cho kẻ lao vào AD.</li><li>Tướng mở giao tranh chỉ vào khi đội đủ gần để theo.</li><li>Cắm mắt cùng đồng đội, không đi một mình sau phút 20.</li></ul></div>
+<div><h3>Thắng giao tranh thì lấy gì</h3><ul><li>Lấy thứ kết thúc trận nhanh nhất: nhà chính, trụ nhà lính, Baron hoặc rồng, rồi mới đến trụ ngoài.</li><li>Không đuổi theo người cuối cùng còn máu thấp.</li><li>Có bùa Baron (3 phút): về mua đồ rồi đẩy theo lính, không săn lẻ.</li></ul></div>
+<div><h3>Khi đang thua</h3><ul><li>Dọn lính trước trụ, đổi mục tiêu ở phía xa thay vì giao tranh 5 đánh 5.</li><li>Chờ mốc hai, ba món của AD.</li><li>Đợi địch đi lẻ vào vùng có mắt của mình.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="tap"><div class="in">
+<h2>Lên Lục Bảo bằng cách bớt lỗi, không phải thêm tướng</h2>
+<div class="two" style="margin-top:22px">
+<div><h3>Bốn tuần</h3><ol>
+<li><b>Tuần 1, chỉ MF + Leona.</b> Tập tranh cấp 2 và chuỗi khống chế. AD tập last-hit 10 phút mỗi ngày.</li>
+<li><b>Tuần 2, thêm Jinx + Lulu.</b> Tập dồn lính, về cùng lúc. Mục tiêu: AD chết không quá 4 lần mỗi trận.</li>
+<li><b>Tuần 3, tập rồng.</b> Trận nào cũng làm đủ mốc 90, 60, 30 giây.</li>
+<li><b>Tuần 4, thêm Jhin + Zyra và Braum.</b> Tập chuyển đường sau khi trụ gãy.</li></ol></div>
+<div><h3>Luật mỗi buổi</h3><ul>
+<li>Tối đa 3 đến 5 trận. Thua 2 trận liền thì nghỉ.</li>
+<li>Sau trận, xem lại từng lần chết trước phút 15: có thấy rừng địch không, lính ở đâu, ai gọi đánh?</li>
+<li>Ghi một lỗi chung để sửa ở trận sau. Chỉ một.</li>
+<li>AD theo dõi: lính ở phút 10 (nhắm 70, rồi 80), số lần chết.</li>
+<li>SP theo dõi: mắt kiểm soát đã mua, có mặt ở rồng trước 60 giây.</li></ul></div>
+</div>
+<h3 class="sub">Câu gọi ngắn khi nói chuyện</h3>
+<table class="stack"><thead><tr><th>Ai gọi</th><th>Câu</th><th>Người kia làm</th></tr></thead><tbody>
+<tr><td>SP</td><td>"Hai con nữa cấp 2"</td><td>AD tiến ngang SP, giữ kỹ năng</td></tr>
+<tr><td>SP</td><td>"Móc trượt, vào"</td><td>AD đánh ngay mục tiêu SP chọn</td></tr>
+<tr><td>AD</td><td>"Đẩy đợt này rồi về"</td><td>SP cùng dọn lính, không đi chỗ khác</td></tr>
+<tr><td>SP</td><td>"Tôi đi giữa, 20 giây"</td><td>AD lùi về trụ, không đẩy</td></tr>
+<tr><td>AD</td><td>"Hết Tốc Biến"</td><td>SP chơi lùi, giữ khống chế để bảo vệ</td></tr>
+</tbody></table>
+<p class="note">Lịch tập và các mục tiêu số là đề xuất, không phải số liệu thống kê. Điều chỉnh theo thời gian hai bạn có.</p>
+</div></section>
+
+<section class="band tint" id="build"><div class="in">
+<h2>Ngọc và đồ đang dùng nhiều</h2>
+<p class="lead">OP.GG, Lục Bảo trở lên. Tên đồ để tiếng Anh cho dễ tra. Đây là bộ ba món phổ biến, không chắc là thứ tự mua.</p>
+<table class="stack"><thead><tr><th>Tướng</th><th>Ngọc chính</th><th>Tăng kỹ năng</th><th>Ba món</th><th>Giày</th><th>Phép</th></tr></thead><tbody id="bt"></tbody></table>
+<p class="note">Bộ ba món của Braum chỉ có 39 trận, nên coi là tham khảo. Đồ của SP cần đổi theo trận.</p>
+<div class="sub two">
+<div><h3>Bản 26.24 (8/12) đổi gì ở đường dưới</h3><ul><li>Vayne mạnh lên: Q thêm 10% AD mọi cấp.</li><li>Kai'Sa giảm: Q bớt 5 sát thương mỗi cấp, tỉ lệ AP 20% còn 15%.</li><li>Xayah giảm: AD mỗi cấp 3,5 còn 3.</li><li>Leona giảm: giáp gốc 43 còn 38. Vẫn đánh được, nhưng cẩn thận hơn ở cấp 1.</li></ul></div>
+<div><h3>Bản 27.1 (dự kiến 6/1) cần để ý</h3><ul><li>Nhiệm vụ đường dưới tích điểm thụ động nhanh hơn: 1 lên 1,5.</li><li>Vàng thưởng mỗi lính thường 2 còn 1, xe đẩy 2 lên 3.</li><li>Đồ cho tướng đánh theo đòn đánh được làm lại: Blade of the Ruined King, Terminus, Wit's End.</li></ul><p class="note">Số liệu từ máy chủ thử nghiệm, có thể đổi khi ra mắt. Xem lại tướng và đồ sau khi bản này chạy khoảng một tuần.</p></div>
+</div></div></section>
+</main>
+
+<footer class="band" id="nguon"><div class="in"><h2>Nguồn</h2>
+<p>Tổng hợp ngày 31/12/2026. Các trang thống kê xếp hạng khác nhau vì khác bậc rank và cách tính. Phần cách đánh là tổng hợp từ các bài hướng dẫn cùng kiến thức chung về bộ kỹ năng. Các nguồn không thống nhất về số lính cần để lên cấp 2, nên thử lại trong phòng tập.</p>
+<ul style="margin-top:14px">
+<li>Riot: <a href="https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/">bản 26.24</a>, <a href="https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/">bản 26.1</a>, <a href="https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush/">Ranked Rush</a></li>
+<li>Kèo và đồ: <a href="https://www.op.gg/lol/champions/jinx/build/adc">OP.GG</a></li>
+<li>Cặp đôi: <a href="https://metabot.gg/en/league/duos">MetaBot</a>, <a href="https://unplayed.gg/blog/best-lol-bot-lane-duos">Unplayed</a></li>
+<li>Mốc thời gian và nhiệm vụ: <a href="https://unplayed.gg/blog/lol-objective-timers">mục tiêu</a>, <a href="https://unplayed.gg/blog/lol-role-quests-explained">nhiệm vụ</a></li>
+<li>Bản 27.1: <a href="https://amber.gg/blog/league-of-legends/lol-patch-27-1-notes">Amber</a>, <a href="https://www.hotspawn.com/league-of-legends/news/league-of-legends-patch-27-1">Hotspawn</a>, <a href="https://draftcoach.gg/season-2027/">Draft Coach</a></li>
+<li>Cách đi đường: <a href="https://www.dodge.gg/en-US/lol/news/bot-lane-adc-guide-2026">Dodge</a>, <a href="https://buildzcrank.com/en/blog/wave-management-complete-guide-lol/">Buildzcrank</a>, <a href="https://boostroom.com/blog/laning-phase-guide-trading-patterns-level-spikes-and-recall-timings">Boostroom</a>, <a href="https://mid.gg/guides/roaming">mid.gg</a>, <a href="https://boosteria.org/guides/general-rotations-map-movements">Boosteria</a></li></ul>
+<p class="note">Trang do người chơi làm, không thuộc Riot Games.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), vn=n=>String(n).replace('.',','), k=n=>n.toLocaleString('vi-VN');
+// a, s: vị trí AD, SP; pa, ps: đường đi; e: địch; w: mắt; m: vùng mục tiêu
+const S=[
+{b:'Cấp 1–2',t:'0:30 đến cấp 2: tranh cấp trước',a:[322,366],s:[346,338],pa:'M322 366L340 360',ps:'M346 338L358 326',e:[[374,312],[362,294]],w:[],
+ ad:'Đánh lính liên tục cùng SP, đứng sau lính mình.',sp:'Giữ bụi, dọa địch mỗi khi họ tiến lên last-hit.'},
+{b:'Đẩy rồi về',t:'Đẩy lính vào trụ địch, về cùng lúc',a:[366,318],s:[346,322],pa:'M366 318Q335 368 230 368T62 350',ps:'M346 322Q315 352 220 354T66 336',e:[[374,262]],w:[[316,296]],
+ ad:'Dọn hết đợt lính trước khi bấm về. Mua đồ, không ôm vàng.',sp:'Cắm mắt sông trên đường lui, về cùng AD.'},
+{b:'Rồng 5:00',t:'60 giây trước rồng: SP đi trước, AD đẩy lính',a:[362,328],s:[288,300],pa:'M362 328Q335 318 288 290',ps:'M288 300L262 262',e:[[374,276],[320,236]],w:[[316,284],[246,250],[296,250]],m:[265,281],
+ ad:'Cho lính vào trụ địch rồi mới vào khu rồng.',sp:'Quét và cắm mắt ở sông, chờ rừng cùng vào.'},
+{b:'SP đi giữa',t:'Lính vừa vào trụ địch: SP có thời gian đi giữa',a:[300,368],s:[272,322],pa:'M345 345Q325 366 300 368',ps:'M272 322Q222 300 206 226',e:[[374,290],[362,268],[220,186]],w:[[316,296]],
+ ad:'Lùi gần trụ, chỉ ăn lính an toàn.',sp:'Đi qua rừng mình. Không có kèo thì cắm mắt rồi quay lại.'},
+{b:'Trụ gãy',t:'Trụ dưới đã gãy: AD vào giữa',a:[182,214],s:[222,242],pa:'M284 366Q210 320 182 214',ps:'M296 346Q256 300 222 242',e:[[226,176],[366,210]],w:[[246,250],[166,166]],
+ ad:'Ăn lính đường giữa, đẩy rồi lùi. Người đi giữa sang cánh.',sp:'Đi giữa AD và sông, cắm mắt phía mục tiêu sắp ra.'},
+{b:'Baron 20:00',t:'Từ phút 20: đẩy giữa rồi vào khu Baron',a:[194,204],s:[156,154],pa:'M194 204Q168 186 150 150',ps:'M156 154L128 142',e:[[226,170],[190,112]],w:[[112,112],[162,116],[178,150]],m:[135,118],
+ ad:'Đẩy lính giữa trước, đi sau người đỡ đòn.',sp:'Cắm mắt cùng đồng đội. Không vào khu Baron một mình.'}];
+const T=[[283,372],[186,360],[373,279],[358,179],[157,228],[136,272],[241,171],[263,128],[26,119],[41,220],[116,27],[214,40]];
+const blue=new Set([0,1,4,5,8,9]);
+const dot=(p,c,l)=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${c}" stroke="#0a2a2a" stroke-width="2"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0a2a2a">${l}</text>`;
+const lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11.5" font-weight="600" fill="#e8f5f0" stroke="#1b4f3b" stroke-width="3" paint-order="stroke">${t}</text>`;
+const show=i=>{const s=S[i];
+$('map').innerHTML=`<defs><marker id="ya" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffd35c"/></marker><marker id="ba" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8fe0ff"/></marker></defs>
+<rect width="400" height="400" fill="#246349"/>
+<g fill="#1b4f3b"><path d="M62 118L172 222L62 322Z"/><path d="M118 62L228 172L322 62Z"/><path d="M82 338L182 236L292 338Z"/><path d="M338 82L236 182L338 292Z"/></g>
+<path d="M52 52Q100 128 160 162T240 238T348 348" fill="none" stroke="#3f97ab" stroke-width="30" stroke-linecap="round"/>
+<circle cx="265" cy="281" r="19" fill="#357f92"/><circle cx="135" cy="118" r="19" fill="#357f92"/>
+<g fill="none" stroke="#c9b98c" stroke-width="17" stroke-linejoin="round"><path d="M40 360L360 40"/><path d="M34 340V60Q34 34 60 34H340"/><path d="M60 366H340Q366 366 366 340V60"/></g>
+<path d="M0 400V318A82 82 0 0 1 82 400Z" fill="#4f9fe0"/><path d="M400 0V82A82 82 0 0 1 318 0Z" fill="#e4694a"/>
+${T.map((p,j)=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="${blue.has(j)?'#4f9fe0':'#e4694a'}" stroke="#0a2a2a" stroke-width="1.5" ${i>3&&j==0?'opacity=".25"':''}/>`).join('')}
+${s.m?`<circle cx="${s.m[0]}" cy="${s.m[1]}" r="23" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>`:''}
+${lab(135,92,'Baron')}${lab(262,316,'Rồng')}${lab(8,392,'Nhà mình','start')}${lab(392,16,'Nhà địch','end')}
+<path d="${s.pa}" fill="none" stroke="#ffd35c" stroke-width="3.5" stroke-dasharray="7 5" marker-end="url(#ya)"/><path d="${s.ps}" fill="none" stroke="#8fe0ff" stroke-width="3.5" stroke-dasharray="7 5" marker-end="url(#ba)"/>
+${s.w.map(p=>`<path d="M${p[0]} ${p[1]-7}l6 7l-6 7l-6 -7Z" fill="#fff" stroke="#0a2a2a" stroke-width="1.5"/>`).join('')}
+${s.e.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e4694a" stroke="#0a2a2a" stroke-width="2"/>`).join('')}
+${dot(s.s,'#8fe0ff','SP')}${dot(s.a,'#ffd35c','AD')}`;
+$('say').innerHTML=`<h3>${s.t}</h3><dl><dt>AD</dt><dd>${s.ad}</dd><dt>SP</dt><dd>${s.sp}</dd></dl><p style="font-size:14px;margin-top:12px">Vẽ từ phía đội xanh. Chấm đỏ là địch, hình thoi trắng là chỗ cắm mắt. Vị trí mang tính minh họa.</p>`;
+[...$('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
+$('steps').innerHTML=S.map((s,i)=>`<button type="button" id="st${i}">${s.b}</button>`).join('');
+S.forEach((_,i)=>$('st'+i).onclick=()=>show(i));show(2);
+
+$('bars').innerHTML=[['Yunara + Braum',55.5,9900],['Sivir + Thresh',54.1,6126],['Jhin + Zyra',54,15006],['Samira + Nautilus',52.5,16057],['Ashe + Seraphine',52.1,40920],['Zeri + Yuumi',52,34831]]
+.map(([n,w,g])=>`<div><b>${n}</b><i style="width:${(w-50)/6*100}%"></i><span><b>${vn(w.toFixed(1))}%</b> ${k(g)} trận</span></div>`).join('');
+
+// tên|tỉ lệ thắng|kèo khó|kèo dễ
+const C={AD:`Miss Fortune|50.49|Vel'Koz 42.79 1054,Swain 44.57 1032,Mel 44.87 1326,Hwei 45.45 1087|Kalista 52.47 3659,Aphelios 52.44 6279,Ezreal 52.26 17110
+Jhin|50.17|Katarina 45.60 3002,Swain 45.98 4008,Yasuo 46.03 7241,Karthus 47.02 2067,Aurelion Sol 47.32 2502|Ezreal 53.45 74258,Caitlyn 52.82 49092,Vladimir 51.08 1627
+Jinx|50.88|Twitch 45.71 12645,Lux 46.17 1254,Viktor 46.48 1788|Kai'Sa 53.46 28819,Ezreal 52.77 23747,Caitlyn 52.28 22886
+Zeri|51.25|Kog'Maw 47.51 3012,Mel 48.11 1218,Hwei 48.12 1172|Kai'Sa 53.89 17305,Ezreal 53.86 16443,Sivir 52.58 4490
+Kai'Sa|48.82|Karthus 43.62 1733,Swain 44.17 3145,Kog'Maw 44.76 7073,Nilah 45.78 3740,Kennen 45.96 1708|Ezreal 52.94 62584,Jhin 50.89 68868,Syndra 50.79 1831
+Caitlyn|48.30|Vel'Koz 42.22 1973,Lux 42.62 1652,Xerath 42.64 1365,Veigar 43.62 1692,Mel 44.00 2475|Yunara 50.55 18406,Ezreal 50.07 35776
+Ashe|49.81||Kai'Sa 51.89 13859,Caitlyn 51.84 11520
+Lucian|49.08|Katarina 45.24 1207,Mel 45.35 1462|Ezreal 52.32 24864,Tristana 50.52 6309,Caitlyn 50.37 14752
+Vayne|50.02|Aphelios 46.36 4551,Corki 46.43 6278,Swain 47.44 1151|Ezreal 53.61 13450,Katarina 53.53 1063`,
+SP:`Leona|51.05|Galio 45.37 2215,Zilean 47.22 3369,Elise 47.60 1061,Swain 48.00 3758|Yuumi 56.29 9030,Sylas 55.27 1395
+Braum|51.88|Senna 46.78 5201,Taric 47.28 1250,Zilean 47.87 2342,Vel'Koz 48.54 2153,Rakan 48.66 3962|Yuumi 57.72 4274
+Lulu|49.86|Vel'Koz 46.39 7167,Amumu 46.81 1801,Leona 47.19 14779,Hwei 47.60 1315,Braum 47.68 10020|Shaco 56.33 1976,Ashe 55.61 1345,Camille 54.47 2616
+Nautilus|49.38|Amumu 43.92 1282,Rell 44.29 10588,Renata Glasc 44.81 3593,Galio 44.93 3060,Taric 44.96 2865|Ashe 57.22 1052,Yuumi 54.72 11679,Zoe 54.45 1585
+Thresh|50.98|Taric 46.93 3618,Braum 48.33 16252,Rell 48.36 9210,Zilean 48.61 6795,Neeko 48.64 4992|Ashe 57.56 1541,Sylas 54.99 2693,Yuumi 54.78 13070
+Blitzcrank|51.02|Taric 45.59 1836,Braum 47.00 8522,Leona 47.21 11764,Rell 47.64 4694,Alistar 48.10 11396|Xerath 55.26 4408,Sylas 55.10 1715
+Nami|51.03|Amumu 46.70 1636,Braum 48.69 9935,Galio 48.90 3305,Blitzcrank 48.96 15929,Thresh 49.02 28443|Swain 56.27 5454,Ashe 56.10 1542,Sylas 55.98 1799
+Milio|50.53|Blitzcrank 47.01 7726,Braum 47.16 5087,Rell 47.85 3379,Senna 48.20 6674|Swain 56.32 2649
+Karma|48.79|Sona 45.89 5736,Blitzcrank 46.12 10520,Maokai 46.32 2107,Galio 46.36 2034,Rell 46.56 4989|Camille 53.12 1813,Swain 53.10 3482`};
+const all={};
+$('champ').innerHTML=Object.entries(C).map(([r,t])=>`<optgroup label="${r}">${t.split('\n').map(l=>{const c=l.split('|');all[c[0]]=c;return `<option>${c[0]}</option>`}).join('')}</optgroup>`).join('');
+const rows=(s,none)=>s?`<ul>${s.split(',').map(x=>{const m=x.match(/^(.*) ([\d.]+) (\d+)$/);return `<li><span>${m[1]}</span><em><b>${vn(m[2])}%</b>${k(+m[3])} trận</em></li>`}).join('')}</ul>`:`<p class="note">${none}</p>`;
+const look=()=>{const c=all[$('champ').value];$('over').textContent=`Thắng chung ${vn(c[1])}%`;
+$('res').innerHTML=`<div><h3 class="bad">${c[0]} khó đánh với</h3>${rows(c[2],'Các kèo khó nhất đều dưới 1.000 trận nên không hiện.')}</div><div><h3 class="ok">${c[0]} dễ đánh với</h3>${rows(c[3],'')}</div>`};
+$('champ').onchange=look;look();
+
+$('bt').innerHTML=[
+['Miss Fortune','Press the Attack','Q > W > E',"Bloodthirster, The Collector, Infinity Edge",'Boots of Swiftness','Flash, Barrier'],
+['Jhin','Fleet Footwork','Q > W > E','Hubris, Phantom Dancer, Infinity Edge','Boots of Swiftness','Flash, Barrier'],
+['Jinx','Lethal Tempo','Q > W > E',"Hexoptics C44, Runaan's Hurricane, Infinity Edge","Berserker's Greaves",'Flash, Barrier'],
+['Leona','Aftershock','W > E > Q',"Locket of the Iron Solari, Knight's Vow, Bandlepipes",'Plated Steelcaps','Flash, Ignite'],
+['Zyra','Arcane Comet','E > Q > W',"Liandry's Torment, Rylai's Crystal Scepter, Zhonya's Hourglass","Sorcerer's Shoes",'Flash, Ignite'],
+['Lulu','Summon Aery','E > W > Q',"Ardent Censer, Moonstone Renewer, Shurelya's Battlesong",'Ionian Boots of Lucidity','Flash, Heal'],
+['Braum','Guardian','Q > E > W',"Locket of the Iron Solari, Knight's Vow, Bandlepipes",'Plated Steelcaps','Flash, Heal']]
+.map(r=>`<tr>${r.map((c,i)=>`<td${i?` data-l="${['','Ngọc','Kỹ năng','Đồ','Giày','Phép'][i]}"`:''}>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body></html>
