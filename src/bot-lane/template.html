@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đức Nghĩa và Văn Nguyên: đường dưới</title>
+<meta name="description" content="Tám cặp bot, counter và bản đồ 3D, từ Bạch Kim lên Kim Cương. Bản 26.24.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h20L12 32H0z' fill='%23f3bd5b'/><path d='M20 0h12v32H12z' fill='%23b38cff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1416;--up:#132023;--line:#294044;--ink:#eef5f3;--soft:#a5b9b8;--k:#f3bd5b;--t:#b38cff;--good:#3ddba6;--bad:#ff8469}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font:700 clamp(32px,4.4vw,50px)/1.1 "Barlow Condensed","Be Vietnam Pro",sans-serif;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;line-height:1.35}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}.up{background:var(--up)}
+.lead{color:var(--soft);max-width:62ch;margin-bottom:28px}
+.note{color:var(--soft);font-size:14px;margin-top:18px;max-width:80ch}
+.k{color:var(--k)}.t{color:var(--t)}
+.av{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);flex:none;object-fit:cover}
+.av.kk{border-color:var(--k)}.av.tt{border-color:var(--t)}
+
+.hero{position:relative;height:min(88svh,780px);min-height:540px;overflow:hidden;background:#071012}
+.side{position:absolute;inset:0}
+.side img{position:absolute;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 20%}
+.side.a{clip-path:polygon(0 0,56% 0,44% 100%,0 100%)}.side.a img{left:-4%}
+.side.b{clip-path:polygon(56.4% 0,100% 0,100% 100%,44.4% 100%)}.side.b img{right:-4%}
+.side.b img{object-position:50% 20%}.side::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0c141600,#0c1416)}
+.who{position:absolute;bottom:96px;z-index:2}
+.who.a{left:max(5vw,16px)}.who.b{right:max(5vw,16px);text-align:right}
+.who b{display:block;font:700 clamp(38px,7.4vw,96px)/1.08 "Barlow Condensed","Be Vietnam Pro",sans-serif}
+.who span{font-size:clamp(14px,1.6vw,18px);font-weight:600}
+.skin{display:flex;gap:8px;margin-top:10px}.who.b .skin{justify-content:flex-end}
+.skin button{padding:0;width:48px;height:48px;border:2px solid #fff6;border-radius:6px;overflow:hidden;background:none}.skin button[aria-pressed=true]{border-color:#fff!important}.skin img{width:100%;height:100%;position:static}
+.goal{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:36px;display:flex;align-items:center;gap:14px;font-weight:600}
+.goal h1{font-size:clamp(14px,1.7vw,18px);font-weight:600}
+.goal i{flex:1;height:3px;background:linear-gradient(90deg,var(--k),var(--t))}
+
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:13px 0;text-decoration:none;font-weight:500;font-size:15px;color:var(--soft)}nav a:hover{color:#fff}
+
+.world{position:relative;background:#0a1518}
+#gl{display:block;width:100%;height:min(76svh,720px);min-height:430px;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+.cap{position:absolute;left:max(5vw,16px);top:24px;max-width:420px;pointer-events:none}
+.cap h2{text-shadow:0 2px 14px #0a1518}
+.cap p{display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:500;background:#0c1416d9;padding:6px 14px 6px 6px;border-radius:30px;width:fit-content}
+.cap .av{width:36px;height:36px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding-block:14px 18px;scrollbar-width:none}
+.steps button,.tab button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--up);border-radius:4px;font-size:15px;font-weight:500}
+.steps button:hover,.tab button:hover{border-color:var(--soft)}
+[aria-pressed=true]{background:#eef5f3!important;color:#0c1416;border-color:#eef5f3!important}
+
+.combo{display:grid;gap:0}
+.combo>li{display:grid;grid-template-columns:130px 1fr;gap:12px 32px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.combo small{color:var(--soft);font-size:14px;display:block;margin-top:4px}
+.chain{display:flex;flex-wrap:wrap;gap:12px 0}
+.chain li{display:flex;align-items:flex-start}
+.chain li+li::before{content:"";width:26px;height:12px;margin:23px 5px 0;background:var(--soft);clip-path:polygon(0 40%,65% 40%,65% 0,100% 50%,65% 100%,65% 60%,0 60%)}
+.sk{width:84px;text-align:center;font-size:13px;line-height:1.35}
+.sk span{position:relative;display:block;width:60px;margin:0 auto 6px}
+.sk img{width:60px;height:60px;border-radius:6px;border:3px solid var(--c)}
+.sk b{position:absolute;right:-7px;bottom:-7px;background:var(--c);color:#0c1416;width:24px;height:24px;border-radius:4px;line-height:24px;font-size:14px}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 36px;margin-top:34px}
+.cd li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center}
+.cd img{width:44px;height:44px;border-radius:5px;grid-row:1/3}.cd i{display:block;height:8px;background:var(--c);border-radius:0 2px 2px 0}.cd span{font-size:14px}
+
+.duel{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.tab{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.tab button{display:flex;gap:10px;align-items:center;padding-left:8px}.tab .av{width:30px;height:30px}
+.foes{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px}
+.foes button{background:none;border:2px solid transparent!important;border-radius:8px;padding:8px 2px;text-align:center;font-size:13px;line-height:1.35;background:none!important;color:var(--ink)!important}
+.foes button:hover{background:var(--up)!important}
+.foes button[aria-pressed=true]{border-color:#fff!important}
+.foes .av{width:60px;height:60px;margin:0 auto 6px;border:3px solid var(--c)}
+.foes b{display:block;font-size:16px;color:var(--c)}
+.tip{position:sticky;top:76px;background:var(--up);border-radius:8px;padding:22px}
+.vs{display:flex;align-items:center;gap:14px;margin-bottom:16px}.vs .av{width:84px;height:84px}.vs b{font:700 24px "Barlow Condensed"}
+.tip strong{display:block;font:700 44px/1.1 "Barlow Condensed";margin:4px 0 10px}
+.duos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.duos button{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-align:left;background:var(--up);border:2px solid var(--line);border-radius:8px;padding:12px}.duos button:hover{border-color:var(--soft)}.duos button[aria-pressed=true]{background:var(--up)!important;color:var(--ink);border-color:#fff!important}
+.duos b{font-size:14px;line-height:1.3;grid-column:1/3;margin-top:8px}.duos strong{font:700 30px/1 "Barlow Condensed"}
+.detail{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 52px}.detail>div:first-child{grid-column:1/3}.detail h3.big{font:700 34px/1.15 "Barlow Condensed","Be Vietnam Pro"}
+.pm{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:8px}.pm b{margin-right:6px}.good{color:var(--good)}.badc{color:var(--bad)}
+.rec{list-style:none;margin-top:14px}.rec li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.rec .av{width:40px;height:40px}.rec b{margin-left:auto;font-size:18px}
+.duos .two{display:flex}.duos .two .av+.av{margin-left:-10px}
+
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px 36px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 48px}
+.g3 svg{width:100%;display:block;margin-bottom:14px}.g3 p{color:var(--soft);font-size:15px;margin-top:2px}
+.role{display:flex;gap:18px;align-items:flex-start}.role .av{width:72px;height:72px}
+.role li{padding:7px 0;border-bottom:1px solid var(--line)}.role li:last-child{border:0}.role h3{margin-bottom:4px}.role ul{flex:1}
+.time{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--t);margin-top:28px}
+.time li{padding:18px 18px 0 0}.time strong{font:700 40px/1 "Barlow Condensed"}.time p{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;line-height:1.35}.time .av{width:38px;height:38px}
+.clock{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}.clock b{font:700 28px/1.2 "Barlow Condensed";display:block}.clock span{color:var(--soft);font-size:14px}
+.fight{width:100%;display:block;background:#10292a;border-radius:8px}
+.kit{display:grid;gap:18px}.kit h3{display:flex;align-items:center;gap:14px;font-size:20px}
+.row{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.row>span{color:var(--soft);font-size:14px}
+.row div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row img{width:46px;height:46px;border-radius:5px;border:1px solid var(--line)}
+.row em{font-style:normal;color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:26px}
+.week li{background:var(--up);padding:20px}.week b{display:block;font:700 26px/1.2 "Barlow Condensed";margin-bottom:6px}.week li:last-child{background:var(--t);color:#0c1416}
+.alert{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;background:var(--bad);color:#200b05;border-radius:8px;padding:18px 22px;margin-top:28px}
+.alert b{font:700 34px/1.1 "Barlow Condensed"}.alert p{flex:1 1 300px;font-weight:500}
+footer{font-size:14px;color:var(--soft)}footer p{max-width:90ch;margin-top:8px}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}.detail>div:first-child{grid-column:1}.duos{grid-template-columns:repeat(2,1fr)}.duel{grid-template-columns:minmax(0,1fr)}.tip{position:static;scroll-margin-top:62px;order:-1;padding:16px}.vs .av{width:56px;height:56px}
+.time,.week{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.combo>li{grid-template-columns:minmax(0,1fr)}.sk{width:68px}.chain li+li::before{width:14px;margin-inline:1px}
+.hero{min-height:500px;height:min(80svh,680px)}.side img{width:100%}.side.a img{left:-26%}.side.b img{right:-26%}.who{bottom:76px}.goal{bottom:26px;gap:8px}
+.duos{grid-template-columns:repeat(2,1fr)}.duos button{grid-template-columns:1fr;gap:6px}.duos b{grid-column:1;margin:0}.duos .two .av{width:42px;height:42px}
+.clock{grid-template-columns:repeat(3,1fr)}.role{gap:12px}.role .av{width:52px;height:52px}
+#gl{height:min(66svh,560px)}.cap{top:14px}.cap p{font-size:14px;line-height:1.35}.row{grid-template-columns:58px 1fr}.row img{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="side a"><img id="ha" src="{{h-kaisa0}}" alt="Kai'Sa"></div><div class="side b"><img id="hb" src="{{h-thresh0}}" alt="Thresh"></div>
+<div class="who a"><span class="k">AD, Kai'Sa</span><b>Đức Nghĩa</b><div class="skin" id="sa"></div></div>
+<div class="who b"><span class="t">SP, Thresh</span><b>Văn Nguyên</b><div class="skin" id="sb"></div></div>
+<div class="goal"><h1>Bạch Kim</h1><i></i><span>Lục Bảo</span><i></i><span>Kim Cương</span></div>
+</header>
+<nav aria-label="Mục lục"><div class="band" style="padding-block:0"><div class="in">
+<a href="#map">Bản đồ</a><a href="#cap">Cặp bot</a><a href="#counter">Counter</a><a href="#lane">Đi đường</a><a href="#rong">Rồng</a><a href="#fight">Giao tranh</a><a href="#tap">Lịch tập</a></div></div></nav>
+<main>
+<section class="world" id="map">
+<canvas id="gl" aria-label="Bản đồ 3D, kéo để xoay"></canvas>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="band" style="padding-block:0"><div class="steps in" id="steps"></div></div>
+</section>
+
+<section class="band" id="cap"><div class="in">
+<h2>Tám cặp bot, chọn ba cặp để tập</h2><p class="lead">Nên bắt đầu với Miss Fortune + Leona vì dễ phối hợp nhất, rồi Jhin + Zyra và Jinx + Thresh. Bấm vào cặp để xem combo và đồ.</p>
+<div class="duos" id="duos"></div><div class="detail" id="detail" aria-live="polite"></div>
+<p class="note">Tỉ lệ thắng của cặp: GamerCraft, mọi bậc rank, bản 26.24. Ngọc và đồ: OP.GG, Lục Bảo trở lên; ba món là bộ phổ biến, không chắc là thứ tự mua. Yunara + Braum mới có 961 trận nên con số còn dao động.</p>
+</div></section>
+<section class="band up" id="counter"><div class="in">
+<h2>Địch lấy tướng này, mình lấy gì</h2><p class="lead">Bấm vào tướng địch để xem ba lựa chọn tốt nhất trong tám cặp ở trên.</p>
+<div class="duel"><div><div class="tab" id="tab"></div><div class="foes" id="foes"></div></div><aside class="tip" id="tip" aria-live="polite"></aside></div>
+<p class="note">Tỉ lệ thắng khi đối đầu trực tiếp. OP.GG, Lục Bảo trở lên, bản 26.24. Chênh 1 đến 2 điểm là nhỏ, quen tướng thường quan trọng hơn.</p>
+</div></section>
+
+<section class="band" id="lane"><div class="in">
+<h2>Ba kiểu điều khiển lính</h2>
+<div class="g3" id="waves" style="margin-top:24px"></div>
+<div class="g2" style="margin-top:48px" id="roles"></div>
+</div></section>
+
+<section class="band up" id="rong"><div class="in">
+<h2>90 giây trước rồng</h2>
+<ol class="time" id="time"></ol>
+<div class="clock"><div><b>5:00</b><span>Rồng, hồi 5 phút</span></div><div><b>8:00</b><span>Sâu hư không</span></div><div><b>15:00</b><span>Sứ giả</span></div><div><b>20:00</b><span>Baron, hồi 6 phút</span></div><div><b>4 rồng</b><span>Linh hồn rồng</span></div></div>
+</div></section>
+
+<section class="band" id="fight"><div class="in">
+<h2>Giao tranh: SP đứng giữa AD và kẻ lao vào</h2>
+<div class="g2" style="margin-top:24px;align-items:center"><svg class="fight" id="fs" viewBox="0 0 560 380" role="img" aria-label="Đội hình giao tranh"></svg>
+<div id="fr" class="kit"></div></div>
+</div></section>
+
+<section class="band up" id="tap"><div class="in"><h2>Bốn tuần tập</h2>
+<ol class="week"><li style="background:var(--bg)"><b>Tuần 1</b>Chỉ đánh Miss Fortune + Leona. Tập combo 10 phút trước khi vào rank.</li><li style="background:var(--bg)"><b>Tuần 2</b>Đẩy lính rồi về cùng lúc. Thêm Jhin + Zyra. AD chết tối đa 4 lần mỗi trận.</li><li style="background:var(--bg)"><b>Tuần 3</b>Trận nào cũng làm đủ mốc 90, 60, 30 giây trước rồng.</li><li><b>Tuần 4</b>Thêm cặp thứ ba. Thua 2 trận liền thì nghỉ.</li></ol>
+<div class="alert"><b>6/1/2027</b><p>Hết mùa lúc 23:59. Sau đó mọi người về Sắt IV, ghép trận vẫn theo trình độ. Từ giờ đến đó nên tập cặp chính cho chắc.</p></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>Cập nhật 31/12/2026. Số liệu: <a href="https://www.op.gg/lol/champions/kaisa/build/adc">OP.GG</a>, <a href="https://www.gamercraft.com/lol/duos/missfortune-leona">GamerCraft</a>. Mùa giải và bản vá: <a href="https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/">Riot 26.24</a>, <a href="https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush/">Ranked Rush</a>. Mốc thời gian: <a href="https://unplayed.gg/blog/lol-objective-timers">Unplayed</a>. Bản 27.1: <a href="https://amber.gg/blog/league-of-legends/lol-patch-27-1-notes">Amber</a>. Cách đi đường: <a href="https://www.dodge.gg/en-US/lol/news/bot-lane-adc-guide-2026">Dodge</a>, <a href="https://buildzcrank.com/en/blog/wave-management-complete-guide-lol/">Buildzcrank</a>. Mẹo từng kèo và lịch tập là đề xuất.</p>
+<p>Trang này không được Riot Games xác nhận và không thể hiện quan điểm của Riot Games. Hình ảnh Liên Minh Huyền Thoại thuộc Riot Games, Inc.</p></div></footer>
+<script>/*ICONS*/
+{
+const $=id=>document.getElementById(id),vn=(n,d=1)=>n.toFixed(d).replace('.',',');
+const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const av=(n,c='')=>`<img class="av ${c}" src="${IMG['c-'+key(n)]}" alt="${n}">`;
+const K=av("Kai'Sa",'kk'),T=av('Thresh','tt');
+const col={k:'var(--k)',t:'var(--t)'};
+[['a','kaisa',["Kai'Sa Huyền Thoại Bất Tử","Kai'Sa Vệ Binh Tinh Tú","K/DA ALL OUT Kai'Sa"]],['b','thresh',['Thresh Ẩn Diện Quỷ Thần','Thresh Nguyền Hồn Hắc Ám','Thresh Cai Ngục Xứ Tuyết']]].forEach(([p,c,l])=>{
+$('s'+p).innerHTML=l.map((n,i)=>`<button id="s${p}${i}" title="${n}" aria-label="Skin ${n}" aria-pressed="${!i}"><img src="${IMG['a-'+c+i]}" alt=""></button>`).join('');
+const first=$('h'+p).src;l.forEach((n,i)=>$('s'+p+i).onclick=()=>{$('h'+p).src=i?IMG['h-'+c+i]:first;l.forEach((_,j)=>$('s'+p+j).setAttribute('aria-pressed',i==j))})});
+const im=(p,n)=>`<img src="${IMG[p+'-'+key(n)]}" alt="${n}" title="${n}">`;
+const sk=(ad,sp,[c,t])=>{const a=c[0]=='a';return `<li><div class="sk" style="--c:var(--${a?'k':'t'})"><span><img src="${IMG['s-'+key(a?ad:sp)+'-'+c[1]]}" alt="${a?ad:sp}"><b>${c[1].toUpperCase()}</b></span>${t}</div></li>`};
+const BC="Berserker's Greaves",GG='Gluttonous Greaves',SW='Boots of Swiftness',PS='Plated Steelcaps',IB='Ionian Boots of Lucidity',IE='Infinity Edge',LO='Locket of the Iron Solari',KV="Knight's Vow",BP='Bandlepipes',ZK="Zeke's Convergence",RH="Runaan's Hurricane";
+const BD={'Miss Fortune':['Press the Attack',['Bloodthirster','The Collector',IE],SW],Jhin:['Fleet Footwork',['Hubris','Phantom Dancer',IE],SW],Jinx:['Lethal Tempo',['Hexoptics C44',RH,IE],BC],Yunara:['Lethal Tempo',['Kraken Slayer',RH,IE],GG],Samira:['Conqueror',['The Collector',IE,"Lord Dominik's Regards"],GG],Xayah:['Lethal Tempo',['Yun Tal Wildarrows','Navori Flickerblade',IE],BC],"Kai'Sa":['Lethal Tempo',['Kraken Slayer',"Guinsoo's Rageblade",'Terminus'],BC],
+Leona:['Aftershock',[LO,KV,BP],PS],Zyra:['Arcane Comet',["Liandry's Torment","Rylai's Crystal Scepter","Zhonya's Hourglass"],"Sorcerer's Shoes"],Thresh:['Aftershock',[LO,KV,ZK],SW],Braum:['Guardian',[LO,KV,BP],PS],Nautilus:['Aftershock',[LO,KV,BP],PS],Lulu:['Summon Aery',['Ardent Censer','Moonstone Renewer',"Shurelya's Battlesong"],IB],Rakan:['Guardian',[ZK,LO,KV],IB]};
+// a = chiêu của AD, s = chiêu của SP
+const P=[
+['Miss Fortune','Leona',52.4,'Lao vào','Ép từ cấp 2, thắng nhờ khống chế dài','Địch có Morgana hoặc Braum',[['Cấp 3',[['se','Lao vào'],['sq','Choáng'],['ae','Làm chậm'],['aq','Bắn']]],['Cấp 6',[['sr','Choáng từ xa'],['se','Lao vào'],['ar','Xả đạn']]]]],
+['Jhin','Zyra',53.5,'Cấu máu','Bào máu từ xa, trói khi địch yếu','Bị lao vào: cả hai không có chiêu lướt',[['Trói liền',[['se','Rễ trói'],['aw','Trói tiếp'],['aq','Ném lựu đạn']]],['Cấp 6',[['sr','Hất tung'],['aw','Trói'],['ar','Bắn từ xa']]]]],
+['Jinx','Thresh',51.6,'Móc và về cuối','Móc cho lợi thế sớm, Jinx gánh cuối trận','Địch có Braum. Đừng đánh khi móc đang hồi',[['Cấp 3',[['sq','Móc trúng'],['ae','Đặt bẫy dưới chân'],['se','Hất về bẫy'],['aw','Bắn']]],['Cứu Jinx',[['se','Hất địch ra'],['sw','Ném đèn'],['ae','Đặt bẫy, chạy']]]]],
+['Yunara','Braum',56.3,'Đánh tay đôi','Đánh thường nhanh để kích choáng của Braum','Bị cấu máu từ xa: Zyra, Senna',[['Choáng 4 đòn',[['sq','Trúng, đủ 1 điểm'],['aq','Bật, đánh thường'],['aw','Làm chậm']]],['Cấp 6',[['sr','Hất tung'],['ar','Hoá thân'],['aq','Dồn sát thương']]]]],
+['Samira','Nautilus',54.3,'Lao vào','Trúng một móc là có thể hạ cả hai','Địch có Rell, Braum hoặc Leona',[['Cấp 3',[['sq','Móc trúng'],['ae','Lướt vào'],['aq','Chém'],['aw','Xoay, chặn đạn']]],['Cấp 6',[['sr','Hất tung'],['ae','Lướt vào'],['aq','Tích đủ điểm S'],['ar','Xả đạn']]]]],
+['Jinx','Lulu',50.8,'Bảo kê','Giữ mạng, để Jinx mạnh dần','Địch lao mạnh: Leona, Braum',[['Đổi máu',[['se','Khiên cho Jinx'],['sq','Làm chậm'],['aw','Bắn theo']]],['Cứu Jinx',[['sw','Biến hình địch'],['sr','Phóng to Jinx'],['ae','Đặt bẫy']]]]],
+['Xayah','Rakan',52.0,'Phản công','Vào nhanh ra nhanh, trói bằng lông vũ','Địch cấu máu: Caitlyn + Lux',[['Cấp 3',[['aq','Rải lông'],['sw','Hất tung'],['ae','Kéo lông, trói']]],['Cấp 6',[['sr','Mê hoặc'],['sw','Hất tung'],['aq','Rải lông'],['ae','Kéo lông, trói']]]]],
+["Kai'Sa",'Thresh',48.2,'Móc và lao vào','Móc trúng là Kai\'Sa lao tới','Khó hơn các cặp khác, chỉ lấy khi đã quen',[['Cấp 3',[['sq','Móc trúng'],['aw','Bắn theo'],['se','Hất về'],['aq','Dồn sát thương']]],['Cấp 6',[['sq','Móc trúng'],['ar','Lướt tới'],['aq','Dồn sát thương'],['sr','Nhốt lại']]]]]];
+const build=(n,c)=>{const [r,i,b]=BD[n];return `<div class="kit" style="gap:10px"><h3>${av(n,c)}${n}</h3><div class="row"><span>Ngọc</span><div>${im('r',r)}<em>${r}</em></div></div><div class="row"><span>Đồ</span><div>${i.map(x=>im('i',x)).join('')}</div></div><div class="row"><span>Giày</span><div>${im('i',b)}<em>${b}</em></div></div></div>`};
+const duo=i=>{const [a,b,w,st,g,x,cs]=P[i];[...$('duos').children].forEach((e,j)=>e.setAttribute('aria-pressed',i==j));
+$('detail').innerHTML=`<div><h3 class="big">${a} + ${b}: ${st.toLowerCase()}</h3><div class="pm"><p><b class="good">Thắng bằng</b>${g}</p><p><b class="badc">Cẩn thận</b>${x}</p></div></div><ul class="combo">${cs.map(([n,c])=>`<li><h3>${n}</h3><ul class="chain">${c.map(q=>sk(a,b,q)).join('')}</ul></li>`).join('')}</ul><div class="kit">${build(a,'kk')}${build(b,'tt')}</div>`};
+$('duos').innerHTML=P.map(([a,b,w],i)=>`<button id="d${i}"><span class="two">${av(a,'kk')}${av(b,'tt')}</span><strong>${vn(w)}%</strong><b>${a} + ${b}</b></button>`).join('');P.forEach((_,i)=>$('d'+i).onclick=()=>duo(i));duo(0);
+
+const E1=["Ezreal","Jhin","Caitlyn","Lucian","Tristana","Vayne","Twitch","Miss Fortune","Ashe","Yunara","Smolder","Draven","Jinx","Xayah","Zeri","Kai'Sa","Samira"],E2=["Blitzcrank","Nautilus","Thresh","Leona","Rell","Alistar","Pyke","Lulu","Nami","Milio","Karma","Yuumi","Lux","Morgana","Zyra","Braum","Seraphine","Senna"];
+// tỉ lệ thắng của tướng mình trước từng tướng địch, 0 = chính nó
+const M={k:{'Miss Fortune':[52.26,49.86,52.14,51.38,50.96,51.61,48.86,0,50.74,51.8,49.46,51.44,49.79,50.6,49.35,51.74,51.85],Jhin:[53.45,0,52.82,51.05,49.22,49.59,48.59,50.14,50.4,50.22,49.6,50.3,49.45,49.9,47.58,49.11,50.33],Jinx:[52.77,50.54,52.28,51.74,50.34,50.92,45.71,50.21,50.21,51.9,50.51,51.3,0,51.74,50.38,53.46,51.78],Xayah:[52.35,50.09,51.36,52.42,51.39,51.57,49.43,49.4,49.93,50.25,47.19,49.51,48.26,0,48.64,53.66,53.07],Yunara:[51.17,49.77,49.45,50.88,48.93,50.86,46.97,48.2,48.97,0,49.52,49.28,48.09,49.75,47.3,52.69,50.33],Samira:[53.52,49.67,51.35,52.25,51.39,51.93,50.09,48.15,50.79,49.67,48.91,51.85,48.22,46.91,48.24,52.32,0],"Kai'Sa":[52.94,50.89,50.44,49.86,49.64,49.45,49.12,48.26,48.11,47.31,47.17,47.06,46.54,46.34,46.11,0,0]},
+t:{Leona:[52.77,53.71,50,0,48.66,49.05,50.78,52.81,50.25,50.39,52.43,56.29,52.03,48.78,52,48.68,50.31,48.62],Zyra:[48.11,47.82,50.18,47.97,48.27,47.06,50.21,49.5,50.06,48.05,51.14,48.08,51.57,52.77,0,51.28,51.47,50.81],Thresh:[50.56,51.97,0,49.99,48.36,48.9,51.99,52.03,50.98,51.08,52.89,54.78,51.65,50.01,49.82,48.33,49.37,50.27],Rakan:[51.05,52.03,50.83,50.56,47.59,48.07,52.46,50.81,49.71,49.91,53.08,54.11,49.34,48.07,50.06,51.31,50.13,47.08],Nautilus:[49.88,0,48.02,46.29,44.29,46.17,52.76,49.99,49.48,50.07,52.94,54.72,51.36,48.67,52.18,46.01,48.85,48.72],Braum:[52.99,53.99,51.67,51.32,49.41,49.33,51.3,52.32,51.3,52.84,52.59,57.72,52.97,50.93,48.72,0,50.49,46.78],Lulu:[48.23,50.01,47.97,47.19,48.43,49.16,50.1,0,48.98,50.53,51.54,52.32,50.45,52.3,50.5,47.68,48.64,48.38]}};
+const H={k:['Đứng sau lính. Chờ Ezreal dùng E rồi mới vào.','Vào lúc Jhin đang nạp đạn.','Thua tầm đánh lúc đầu. Tránh bẫy, đợi cấp 6 rồi vào.','Đừng đổi máu ngắn. Chờ Lucian lướt xong rồi vào.','Bị đặt bom thì lùi, đừng đánh tiếp.','Ép trước cấp 6. Đừng đứng sát tường.','Twitch biến mất thì lùi, đặt mắt kiểm soát.','Đừng đứng sau lính sắp chết. Giữ khống chế để ngắt R.','Ashe không có chiêu lướt. Dồn mọi thứ vào cú vào đầu tiên.','Càng về sau càng mạnh. Ép sớm.','Rất mạnh cuối trận. Phải lấy lợi thế từ sớm.','Đừng đấu tay đôi sớm. Vào khi Draven đi bắt rìu.','Jinx không có chiêu lướt. Ép trước khi có đồ.','Nhìn lông vũ dưới đất trước khi lao vào.','Ép sớm, giữ khống chế cho lúc Zeri lướt.','Đứng gần lính để tên lửa Q bị chia ra.','Giữ khống chế cho lúc Samira dùng R.'],
+t:['Đứng sau lính. Kéo trượt là lúc vào.','Đứng sau lính, móc trượt thì đánh ngay.','Móc trượt là có thời gian để ép.','Đứng tách nhau ra. Leona vừa vào thì đánh trả ngay.','Đứng tách nhau ra, đừng để bị trói cả hai.','Alistar phải áp sát. Giữ khoảng cách, cấu máu từ xa.','Đánh Pyke khi lộ diện. Đừng để máu thấp.','Đợi Lulu dùng W rồi mới vào.','Né bong bóng rồi vào.','Đánh Milio trước. R của Milio giải được khống chế.','Ép Karma dùng khiên rồi mới vào.','Ép sớm, đánh người Yuumi đang bám.','Né được Q của Lux là vào ngay.','Khống chế chính Morgana, hoặc chờ khiên đen hết.','Dọn cây, né rễ rồi vào.','Đừng bắn vào khiên. Chờ khiên hạ xuống.','Né E của Seraphine rồi vào.','Senna mỏng máu. Lao vào sớm.']};
+let who='k';const tone=w=>w>=50.5?'var(--good)':w<49.5?'var(--bad)':'#eef5f3';
+const rank=i=>Object.entries(M[who]).map(([n,l])=>[n,l[i]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+const names=()=>who=='k'?E1:E2;
+const pick=i=>{const n=names()[i],r=rank(i),l=r[r.length-1];[...$('foes').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+const li=x=>`<li>${av(x[0])}${x[0]}<b style="color:${tone(x[1])}">${vn(x[1])}%</b></li>`;
+$('tip').innerHTML=`<div class="vs">${av(n)}<div><small>Địch lấy</small><h3 style="font-size:22px">${n}</h3></div></div><p>${H[who][i]}</p><h3 style="margin-top:20px">${who=='k'?'AD':'SP'} nên lấy</h3><ul class="rec">${r.slice(0,3).map(li).join('')}</ul><h3 style="margin-top:16px">Thấp nhất</h3><ul class="rec">${li(l)}</ul>`};
+const tab=w=>{who=w;$('tab').innerHTML=`<button id="tk" aria-pressed="${w=='k'}">${K}AD địch</button><button id="tt" aria-pressed="${w=='t'}">${T}SP địch</button>`;$('tk').onclick=()=>tab('k');$('tt').onclick=()=>tab('t');
+$('foes').innerHTML=names().map((n,i)=>`<button id="f${i}" style="--c:var(--line)">${av(n)}${n}</button>`).join('');names().forEach((_,i)=>$('f'+i).onclick=()=>{pick(i);if(innerWidth<861)$('tip').scrollIntoView({behavior:'smooth'})});pick(0)};tab('k');
+
+const wave=(blue,red,x,arrow)=>{const m=(n,s,c)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x+s*(12+Math.floor(i/3)*17)} ${44+i%3*17})"><ellipse cy="7" rx="7" ry="3" fill="#0007"/><circle r="6.5" fill="${c}"/><circle cx="-2" cy="-2" r="2" fill="#fff8"/></g>`).join('');
+const tw=(x,c)=>`<path d="M${x-12} 92h24l-5-44h-14z" fill="#8d9a94"/><path d="M${x} 24l9 13l-9 13l-9-13z" fill="${c}"/>`;
+return `<svg viewBox="0 0 320 124" aria-hidden="true"><rect width="320" height="124" rx="6" fill="#1d4637"/><rect y="34" width="320" height="58" fill="#b9a878"/>${tw(26,'#5aa9f0')}${tw(294,'#f0694c')}${m(blue,-1,'#5aa9f0')}${m(red,1,'#f0694c')}${arrow?`<path d="M${x-60} 108h${arrow}m-8-6l8 6l-8 6" fill="none" stroke="#fff" stroke-width="3"/>`:''}</svg>`};
+$('waves').innerHTML=[[wave(3,6,104,0),'Giữ lính','Đang hơn hoặc sợ bị gank. Để dư 3 lính địch, ngoài tầm trụ mình.'],[wave(9,3,178,60),'Dồn lính','Trước khi về hoặc trước rồng. Chỉ giết lính phép, dồn 2 đến 3 đợt.'],[wave(9,0,252,60),'Đẩy nhanh','Địch vừa chết hoặc vừa về. Cả hai cùng dọn, cho lính vào trụ.']].map(([s,h,p])=>`<div>${s}<h3>${h}</h3><p>${p}</p></div>`).join('');
+const role=(i,c,n,l)=>`<div class="role">${i}<ul><h3 class="${c}">${n}</h3>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+$('roles').innerHTML=role(K,'k','Nghĩa',['Đánh khi địch vung tay last-hit, rồi lùi.','SP vào thì theo ngay, không chờ.','Lính vào trụ địch rồi mới về.','Không giữ hơn 2.000 vàng ở lại đường.'])+role(T,'t','Nguyên',['Đứng ngang AD, lệch về phía bụi.','Có móc thì đi sang bên để tìm khe lính.','Gọi mục tiêu trước khi vào.','Chỉ đi giữa khi lính vừa vào trụ địch.']);
+
+$('time').innerHTML=[['90 giây',"Đẩy lính",'Về mua mắt'],['60 giây','Dồn lính vào trụ','Cắm và quét mắt ở sông'],['30 giây','Rời đường, vào sông','Giữ lối vào'],['Rồng ra','Đánh rồng','Canh kẻ lao vào']].map(([h,a,b])=>`<li><strong>${h}</strong><p>${K}${a}</p><p>${T}${b}</p></li>`).join('');
+
+const ci=(n,x,y,r,c)=>`<clipPath id="q${key(n)}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${IMG['c-'+key(n)]}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#q${key(n)})"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="4"/>`;
+const tx=(x,y,t,c='#eef5f3')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="600" fill="${c}">${t}</text>`;
+$('fs').innerHTML=`<defs><marker id="m" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>
+<circle cx="120" cy="200" r="196" fill="#f3bd5b14" stroke="#f3bd5b" stroke-width="2" stroke-dasharray="6 6"/><path d="M400 0H560V380H340Z" fill="#f0694c1f"/>
+<path d="M352 214H268" stroke="#f0694c" stroke-width="5" marker-end="url(#m)"/><path d="M208 172Q170 130 142 160" fill="none" stroke="#b38cff" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#m)"/>
+${ci("Kai'Sa",120,206,36,'#f3bd5b')}${ci('Thresh',224,206,36,'#b38cff')}${ci('Leona',388,214,30,'#f0694c')}${ci('Jinx',492,120,30,'#f0694c')}${ci('Lulu',502,270,30,'#f0694c')}
+${tx(120,266,'Nghĩa')}${tx(224,266,'Nguyên')}${tx(176,118,'Bảo vệ','#b38cff')}${tx(388,268,'Đánh trước')}${tx(492,176,'Đánh sau')}${tx(100,34,'Tầm đánh','#f3bd5b')}`;
+$('fr').innerHTML=role(K,'k','Nghĩa',['Đánh người gần nhất bắn được an toàn.','Chờ địch dùng hết khống chế rồi mới tiến.','Giữ Tốc Biến để thoát.'])+role(T,'t','Nguyên',['Giữ khống chế cho kẻ lao vào AD.','Giữ khiên hoặc đèn đến khi AD cần chạy.','Không cắm mắt một mình sau phút 20.']);
+
+}
+</script>
+<script>/*THREE*/</script>
+<script>/*MAP*/</script>
+</body></html>
